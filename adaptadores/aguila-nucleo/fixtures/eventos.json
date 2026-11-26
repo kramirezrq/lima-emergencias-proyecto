@@ -1,0 +1,268 @@
+[
+  {
+    "codigo_incendio": 2,
+    "demanda": {},
+    "distrito": "Surco",
+    "ev": "IncidenteReportado",
+    "gravedad": 4,
+    "heridos": 2,
+    "id": "INC-001",
+    "nivel_emergencia": 1,
+    "nodo": 6,
+    "origen": "admision",
+    "t": 10.0,
+    "tipo": "incendio",
+    "triaje": null
+  },
+  {
+    "ev": "LlamadaDescartada",
+    "motivo": "llamada falsa",
+    "origen": "admision",
+    "t": 4.0
+  },
+  {
+    "arista": 3,
+    "duracion_s": 600.0,
+    "emisor": "MML",
+    "ev": "OrdenCierre",
+    "motivo": "perímetro",
+    "origen": "simulador",
+    "t": 60.0
+  },
+  {
+    "arista": 3,
+    "confiabilidad": 0.8999999761581421,
+    "emisor": "MML",
+    "ev": "CalleCerrada",
+    "latencia_s": 45.0,
+    "motivo": "perímetro",
+    "origen": "infraestructura",
+    "t": 62.0
+  },
+  {
+    "arista": 3,
+    "ev": "CalleReabierta",
+    "origen": "infraestructura",
+    "t": 660.0
+  },
+  {
+    "destino": "CLI-03",
+    "ev": "UnidadAsignada",
+    "incidente": "INC-001",
+    "origen": "despachador",
+    "plan_id": 1,
+    "t": 31.0,
+    "tipo_ambulancia": "III",
+    "unidad": "AMB-01"
+  },
+  {
+    "ev": "UnidadEn",
+    "nodo": 5,
+    "origen": "ambulancia",
+    "restante_m": 420.0,
+    "t": 35.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "causa": "llanta",
+    "ev": "UnidadAveriada",
+    "origen": "ambulancia",
+    "t": 50.0,
+    "unidad": "AMB-02"
+  },
+  {
+    "asignaciones": [
+      {
+        "incidente": "INC-001",
+        "tipo_ambulancia": null,
+        "unidad": "BOM-01"
+      },
+      {
+        "incidente": "INC-001",
+        "tipo_ambulancia": "III",
+        "unidad": "AMB-01"
+      }
+    ],
+    "deficit": [
+      {
+        "faltan": 1,
+        "incidente": "INC-001",
+        "tipo": "bomberos"
+      }
+    ],
+    "demanda_total": 3,
+    "ev": "PlanPropuesto",
+    "flujo": 2,
+    "origen": "despachador",
+    "plan_id": 1,
+    "t": 20.0
+  },
+  {
+    "ev": "PlanAprobado",
+    "origen": "comandante",
+    "plan_id": 1,
+    "t": 30.0
+  },
+  {
+    "ev": "PlanRechazado",
+    "motivo": "ruta riesgosa",
+    "origen": "comandante",
+    "plan_id": 2,
+    "t": 30.0
+  },
+  {
+    "ev": "PlanInvalidado",
+    "motivo": "vía cortada",
+    "origen": "comandante",
+    "plan_id": 1,
+    "t": 70.0
+  },
+  {
+    "ev": "PrioridadIncidente",
+    "id": "INC-001",
+    "orden": 1,
+    "origen": "triaje",
+    "prioridad": 1.0,
+    "prioridad_base": 5,
+    "t": 10.0
+  },
+  {
+    "asignadas": 3,
+    "ev": "Deficit",
+    "faltan": 1,
+    "incidente": "INC-001",
+    "origen": "despachador",
+    "pedidas": 4,
+    "t": 20.0,
+    "tipo": "bomberos"
+  },
+  {
+    "ev": "PatrullaAsignada",
+    "incidente": "INC-002",
+    "origen": "serenazgo",
+    "t": 21.0,
+    "unidad": "SER-01"
+  },
+  {
+    "ev": "NotificarPNP",
+    "incidente": "INC-002",
+    "motivo": "riña",
+    "origen": "serenazgo",
+    "t": 22.0
+  },
+  {
+    "ev": "Cobertura",
+    "origen": "cobertura",
+    "puntos": [
+      0,
+      4
+    ],
+    "t": 0.0,
+    "tmax_s": 480.0,
+    "zonas_cubiertas": 5
+  },
+  {
+    "a": "San Borja",
+    "de": "Surco",
+    "ev": "SolicitudCruce",
+    "incidente": "INC-002",
+    "origen": "serenazgo",
+    "t": 23.0,
+    "unidad": "SER-01",
+    "urgencia": true
+  },
+  {
+    "a": "San Borja",
+    "de": "Surco",
+    "ev": "CruceAcordado",
+    "incidente": "INC-002",
+    "origen": "consenso",
+    "t": 24.0,
+    "termino": 3,
+    "unidad": "SER-01"
+  },
+  {
+    "especialidad": "UCI",
+    "ev": "ReservaSolicitud",
+    "incidente": "INC-001",
+    "origen": "ambulancia",
+    "riesgo_vital": true,
+    "t": 40.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "cama": "Uci-1",
+    "clinica": "CLI-03",
+    "ev": "CamaReservada",
+    "incidente": "INC-001",
+    "origen": "clinicas",
+    "t": 40.0
+  },
+  {
+    "clinica": "CLI-03",
+    "ev": "CamasDisponibles",
+    "libres": {
+      "EMERG": 4,
+      "GEN": 10,
+      "UCI": 1
+    },
+    "origen": "clinicas",
+    "t": 0.0
+  },
+  {
+    "a": "CLI-05",
+    "de": "CLI-03",
+    "ev": "Derivacion",
+    "motivo": "sin cupo Uci",
+    "origen": "clinicas",
+    "t": 45.0
+  },
+  {
+    "ev": "MensajeRadio",
+    "origen": "simulador",
+    "t": 40.0,
+    "texto": "atascado en Benavides, falla el motor",
+    "unidad": "AMB-01"
+  },
+  {
+    "categoria": "Averia",
+    "confianza": 0.8600000143051147,
+    "detalle": "falla el motor",
+    "ev": "ReporteDeCampo",
+    "nodo": 5,
+    "origen": "enlace-de-campo",
+    "t": 41.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "ev": "UnidadSinSenal",
+    "origen": "enlace-de-campo",
+    "silencio_s": 35.0,
+    "t": 95.0,
+    "ultimo_nodo": 5,
+    "unidad": "AMB-02"
+  },
+  {
+    "ev": "SenalRecuperada",
+    "nodo": 6,
+    "origen": "enlace-de-campo",
+    "t": 105.0,
+    "unidad": "AMB-02"
+  },
+  {
+    "ev": "OrdenConfirmada",
+    "incidente": "INC-001",
+    "intentos": 1,
+    "origen": "enlace-de-campo",
+    "t": 32.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "ev": "OrdenSinRespuesta",
+    "incidente": "INC-001",
+    "intentos": 3,
+    "origen": "enlace-de-campo",
+    "t": 52.0,
+    "unidad": "AMB-03"
+  }
+]

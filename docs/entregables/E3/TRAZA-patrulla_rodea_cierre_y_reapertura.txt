@@ -1,0 +1,88 @@
+== Traza de patrulla_rodea_cierre_y_reapertura (tracing) ==
+DEBUG agente_policia::patrulla: publica UnidadEn t=0.0 unidad=PAT-01 nodo=9 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=5.0 unidad=PAT-01 nodo=9 restante_m=0.0
+DEBUG agente_infraestructura: incidente anotado; no cambia pesos incidente=INC-301 nodo=11
+ INFO agente_policia: recibe IncidenteReportado t=10.0 incidente=INC-301 tipo=Robo nodo=11 pide_patrulla=true
+DEBUG agente_policia::patrulla: publica UnidadEn t=10.0 unidad=PAT-01 nodo=9 restante_m=0.0
+ INFO agente_policia::patrulla: recibe UnidadAsignada t=15.0 unidad=PAT-01 incidente=INC-301 destino=11
+ INFO agente_policia::patrulla: ruta calculada con A* t=15.0 unidad=PAT-01 nodos=[9, 10, 11] aristas=[7, 8] costo_s=68.4 expandidos=2
+DEBUG agente_policia::patrulla: publica UnidadEn t=15.0 unidad=PAT-01 nodo=9 restante_m=0.0
+ INFO agente_infraestructura: recibe OrdenCierre t=20.0 arista=8 emisor=Mml duracion_s=Some(60.0)
+ INFO agente_infraestructura: calle marcada como cerrada: publica CalleCerrada t=20.0 arista=8 motivo="buzo en Av. Velasco Astete" vence_s=Some(80.0)
+DEBUG agente_policia::patrulla: publica UnidadEn t=20.0 unidad=PAT-01 nodo=9 restante_m=704.4444444444445
+ INFO agente_policia::novedades: recibe CalleCerrada: revisa las rutas t=20.0 arista=8
+ INFO agente_policia::patrulla: ruta calculada con A* t=20.0 unidad=PAT-01 nodos=[10, 6, 7, 11] aristas=[15, 5, 16] costo_s=93.60000000000001 expandidos=3
+DEBUG agente_policia::patrulla: publica UnidadEn t=25.0 unidad=PAT-01 nodo=9 restante_m=1308.888888888889
+DEBUG agente_policia::patrulla: publica UnidadEn t=30.0 unidad=PAT-01 nodo=9 restante_m=1253.3333333333333
+DEBUG agente_policia::patrulla: publica UnidadEn t=35.0 unidad=PAT-01 nodo=9 restante_m=1197.7777777777778
+DEBUG agente_policia::patrulla: publica UnidadEn t=40.0 unidad=PAT-01 nodo=9 restante_m=1142.2222222222222
+DEBUG agente_policia::patrulla: publica UnidadEn t=45.0 unidad=PAT-01 nodo=9 restante_m=1086.6666666666667
+DEBUG agente_policia::patrulla: publica UnidadEn t=50.0 unidad=PAT-01 nodo=10 restante_m=1031.111111111111
+DEBUG agente_policia::patrulla: publica UnidadEn t=55.0 unidad=PAT-01 nodo=10 restante_m=975.5555555555557
+DEBUG agente_policia::patrulla: publica UnidadEn t=60.0 unidad=PAT-01 nodo=10 restante_m=920.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=65.0 unidad=PAT-01 nodo=10 restante_m=864.4444444444446
+DEBUG agente_policia::patrulla: publica UnidadEn t=70.0 unidad=PAT-01 nodo=10 restante_m=808.8888888888889
+DEBUG agente_policia::patrulla: publica UnidadEn t=75.0 unidad=PAT-01 nodo=10 restante_m=753.3333333333334
+ INFO agente_infraestructura: vence el cierre: publica CalleReabierta t=80.0 arista=8
+DEBUG agente_policia::patrulla: publica UnidadEn t=80.0 unidad=PAT-01 nodo=6 restante_m=697.7777777777778
+ INFO agente_policia::novedades: recibe CalleReabierta: revisa las rutas t=80.0 arista=8
+DEBUG agente_policia::patrulla: publica UnidadEn t=85.0 unidad=PAT-01 nodo=6 restante_m=642.2222222222223
+DEBUG agente_policia::patrulla: publica UnidadEn t=90.0 unidad=PAT-01 nodo=6 restante_m=586.6666666666667
+DEBUG agente_policia::patrulla: publica UnidadEn t=95.0 unidad=PAT-01 nodo=6 restante_m=531.1111111111112
+DEBUG agente_policia::patrulla: publica UnidadEn t=100.0 unidad=PAT-01 nodo=6 restante_m=475.55555555555566
+DEBUG agente_policia::patrulla: publica UnidadEn t=105.0 unidad=PAT-01 nodo=6 restante_m=420.00000000000006
+DEBUG agente_policia::patrulla: publica UnidadEn t=110.0 unidad=PAT-01 nodo=6 restante_m=364.4444444444445
+DEBUG agente_policia::patrulla: publica UnidadEn t=115.0 unidad=PAT-01 nodo=7 restante_m=308.88888888888897
+DEBUG agente_policia::patrulla: publica UnidadEn t=120.0 unidad=PAT-01 nodo=7 restante_m=253.33333333333343
+DEBUG agente_policia::patrulla: publica UnidadEn t=125.0 unidad=PAT-01 nodo=7 restante_m=197.7777777777779
+DEBUG agente_policia::patrulla: publica UnidadEn t=130.0 unidad=PAT-01 nodo=7 restante_m=142.22222222222234
+DEBUG agente_policia::patrulla: publica UnidadEn t=135.0 unidad=PAT-01 nodo=7 restante_m=86.66666666666679
+DEBUG agente_policia::patrulla: publica UnidadEn t=140.0 unidad=PAT-01 nodo=7 restante_m=31.111111111111224
+ INFO agente_policia::patrulla: patrulla llegó al incidente unidad=PAT-01 nodo=11 t=145.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=145.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=150.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=155.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=160.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=165.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=170.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=175.0 unidad=PAT-01 nodo=11 restante_m=0.0
+DEBUG agente_policia::patrulla: publica UnidadEn t=180.0 unidad=PAT-01 nodo=11 restante_m=0.0
+
+== Eventos de patrulla_rodea_cierre_y_reapertura (registro del simulador) ==
+   0.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  10.0 s  simulador       {"ev":"IncidenteReportado","id":"INC-301","tipo":"robo","nodo":11,"distrito":"La Molina","gravedad":3,"nivel_emergencia":1,"codigo_incendio":null,"triaje":null,"heridos":0,"demanda":{}}
+  10.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  15.0 s  simulador       {"ev":"UnidadAsignada","unidad":"PAT-01","incidente":"INC-301","plan_id":null,"destino":null,"tipo_ambulancia":null}
+  15.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  20.0 s  simulador       {"ev":"OrdenCierre","arista":8,"motivo":"buzo en Av. Velasco Astete","duracion_s":60.0,"emisor":"MML"}
+  20.0 s  infraestructura {"ev":"CalleCerrada","arista":8,"motivo":"buzo en Av. Velasco Astete","emisor":"MML","latencia_s":45.0,"confiabilidad":0.9}
+  20.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":704.4444444444445}
+  25.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":1308.888888888889}
+  30.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":1253.3333333333333}
+  35.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":1197.7777777777778}
+  40.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":1142.2222222222222}
+  45.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":1086.6666666666667}
+  50.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":1031.111111111111}
+  55.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":975.5555555555557}
+  60.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":920.0}
+  65.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":864.4444444444446}
+  70.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":808.8888888888889}
+  75.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":753.3333333333334}
+  80.0 s  infraestructura {"ev":"CalleReabierta","arista":8}
+  80.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":697.7777777777778}
+  85.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":642.2222222222223}
+  90.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":586.6666666666667}
+  95.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":531.1111111111112}
+ 100.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":475.55555555555566}
+ 105.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":420.00000000000006}
+ 110.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":6,"restante_m":364.4444444444445}
+ 115.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":308.88888888888897}
+ 120.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":253.33333333333343}
+ 125.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":197.7777777777779}
+ 130.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":142.22222222222234}
+ 135.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":86.66666666666679}
+ 140.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":7,"restante_m":31.111111111111224}
+ 145.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":11,"restante_m":0.0}
+
+OK: se cumplen los 7 esperados
+Auditoría de cierres: Ok(())

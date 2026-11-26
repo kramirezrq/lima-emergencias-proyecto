@@ -1,0 +1,13 @@
+[package]
+name = "lima-adaptadores-voz-y-modelo"
+version.workspace = true
+edition.workspace = true
+
+# Implementaciones reales de los puertos de E10: voz a texto y modelo de lenguaje, contra un
+# servicio con API compatible con OpenAI (por defecto Groq). La llave se lee del entorno.
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+serde.workspace = true
+serde_json.workspace = true
+ureq = { version = "2", features = ["json"] }

@@ -1,0 +1,14 @@
+[package]
+name = "agente-bomberos"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+
+[dev-dependencies]
+lima-adaptadores-grafo = { path = "../../adaptadores/grafo" }
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+serde_json.workspace = true

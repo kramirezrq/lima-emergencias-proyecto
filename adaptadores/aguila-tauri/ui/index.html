@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Águila · Consola del Comandante</title>
+</head>
+<body>
+<header class="barra">
+  <div class="marca">ÁGUILA <small>Consola del Comandante · Lima emergencias</small></div>
+  <span class="chip sim" title="Todos los datos son simulados">Datos simulados</span>
+  <span class="chip" id="resumen-alertas" role="status" aria-live="polite">Sin alertas</span>
+  <label class="chip">Escenario <select id="escenario" class="btn" aria-label="Escenario vivo"></select></label>
+  <span class="sp"></span>
+  <div class="grupo" role="group" aria-label="Reloj de simulación">
+    <span class="reloj" id="reloj" aria-label="Tiempo de simulación">00:00</span>
+    <button class="btn primario" data-act="play" id="bplay" aria-pressed="false">▶ Iniciar</button>
+    <button class="btn" data-act="paso" title="Avanza un tick (tick_s) aunque esté en pausa">+1 tick</button>
+    <button class="btn" data-act="reiniciar">Reiniciar</button>
+    <span class="grupo" id="vel" role="group" aria-label="Velocidad">
+      <button class="btn" data-vel="1" aria-pressed="false">×1</button><button class="btn" data-vel="10" aria-pressed="true">×10</button><button class="btn" data-vel="30" aria-pressed="false">×30</button>
+    </span>
+    <button class="btn" data-act="tema" aria-label="Cambiar tema claro u oscuro">◐</button>
+  </div>
+</header>
+<nav class="pest" aria-label="Pantallas">
+  <button class="btn on" data-pest="consola" aria-pressed="true">Consola</button>
+  <button class="btn" data-pest="escenarios" aria-pressed="false">Escenarios</button>
+  <button class="btn" data-pest="metricas" aria-pressed="false">Métricas</button>
+  <button class="btn" data-pest="mapa" aria-pressed="false">Mapa</button>
+  <button class="btn" data-pest="doctrina" aria-pressed="false">Doctrina</button>
+</nav>
+<div class="error" id="error" role="alert" hidden></div>
+
+<main id="vista-consola" class="cons">
+  <aside class="col izq">
+    <section class="tarj" aria-labelledby="h-inc"><h2 id="h-inc">Incidentes <small>orden = PrioridadIncidente</small></h2><div id="incidentes"></div></section>
+  </aside>
+  <section class="mapa" aria-label="Mapa de Santiago de Surco y distritos vecinos">
+    <div id="mapa" role="region" aria-label="Mapa con unidades, incidentes, clínicas y calles cerradas"></div>
+    <div class="capas" role="group" aria-label="Capas del mapa">
+      <button class="btn on" data-capa="unidades" aria-pressed="true">Unidades</button><button class="btn on" data-capa="rutas" aria-pressed="true">Asignaciones</button>
+      <button class="btn on" data-capa="cierres" aria-pressed="true">Calles cerradas</button><button class="btn on" data-capa="clinicas" aria-pressed="true">Clínicas</button>
+      <button class="btn on" data-capa="distritos" aria-pressed="true">Distritos</button><button class="btn" data-act="centrar" title="Centrar en el escenario">◎</button>
+    </div>
+    <div class="leyenda" aria-label="Leyenda"><span><i style="background:var(--c-bom)"></i>Bomberos</span><span><i style="background:var(--c-amb)"></i>Ambulancia</span>
+      <span><i style="background:var(--c-pat)"></i>Policía</span><span><i style="background:var(--c-ser)"></i>Serenazgo</span>
+      <span><i style="background:var(--c-cli);border-radius:3px"></i>Clínica</span><span><i style="background:var(--c-inc)"></i>Incidente</span></div>
+  </section>
+  <aside class="col der">
+    <section class="tarj plan" aria-labelledby="h-plan"><h2 id="h-plan">Plan para aprobar <small id="doct"></small></h2><div id="plan"></div></section>
+    <section class="tarj" aria-labelledby="h-ale"><h2 id="h-ale">Alertas <small>sin señal · reportes dudosos</small></h2><div id="alertas"></div></section>
+    <section class="tarj" aria-labelledby="h-uni"><h2 id="h-uni">Unidades <small>UnidadAsignada · UnidadEn</small></h2><div id="unidades"></div></section>
+    <section class="tarj" aria-labelledby="h-cli"><h2 id="h-cli">Clínicas y camas <small>CamasDisponibles</small></h2><div id="clinicas"></div></section>
+  </aside>
+  <section class="tarj abajo" aria-labelledby="h-log">
+    <h2 id="h-log">Registro de eventos <small id="cuenta">el estado de la pantalla se deriva de aquí</small></h2>
+    <button class="btn" id="descargar-registro" data-act="descargar" disabled>Descargar registro JSON</button>
+    <div class="grupo" id="filtros" role="group" aria-label="Filtros del registro">
+      <button class="btn on" data-f="todos" aria-pressed="true">Todos</button><button class="btn" data-f="pl" aria-pressed="false">Plan</button>
+      <button class="btn" data-f="in" aria-pressed="false">Incidentes</button><button class="btn" data-f="ca" aria-pressed="false">Calles</button>
+      <button class="btn" data-f="cm" aria-pressed="false">Camas</button><button class="btn" data-f="un" aria-pressed="false">Unidades</button>
+      <label class="chip"><input type="checkbox" id="ver-en"> UnidadEn</label><label class="chip"><input type="checkbox" id="ver-json"> JSON</label>
+    </div>
+    <div class="log" id="log" tabindex="0" aria-label="Eventos, el más reciente primero"></div>
+  </section>
+</main>
+
+<main id="vista-escenarios" class="pagina" hidden><h2>Escenarios y composiciones vivas</h2><div id="escenarios"></div></main>
+<main id="vista-metricas" class="pagina" hidden>
+  <h2>Tiempo de respuesta</h2><div id="respuesta"></div>
+  <h2>FIFO frente a mayor gravedad</h2><div id="orden"></div>
+</main>
+<main id="vista-mapa" class="pagina" hidden><h2>Validación del mapa</h2><div id="validacion"><p class="vacio">Calculando rutas…</p></div></main>
+<main id="vista-doctrina" class="pagina" hidden><h2>Doctrina de despacho</h2><div id="doctrina"></div></main>
+
+<div class="sr" id="anuncio" aria-live="polite"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

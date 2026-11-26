@@ -1,0 +1,103 @@
+{
+ "nombre": "particion_3_2",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "requiere": [
+  "despachador",
+  "comandante",
+  "consenso"
+ ],
+ "fallas": [
+  {
+   "t": 40.0,
+   "tipo": "particion",
+   "grupos": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "t": 90.0,
+   "tipo": "fin_particion"
+  }
+ ],
+ "unidades": [
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 4,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-02",
+   "tipo": "ambulancia",
+   "nodo": 6,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-03",
+   "tipo": "ambulancia",
+   "nodo": 8,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-04",
+   "tipo": "ambulancia",
+   "nodo": 10,
+   "distrito": "La Molina",
+   "tipo_ambulancia": "II"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 20,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-1201",
+   "tipo": "medico",
+   "nodo": 5,
+   "distrito": "Surco",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  },
+  {
+   "t": 50,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-1202",
+   "tipo": "medico",
+   "nodo": 9,
+   "distrito": "Surco",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "triaje": "II"
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-1201",
+   "antes_de_s": 25,
+   "veces_min": 1
+  },
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-1202",
+   "antes_de_s": 60,
+   "veces_min": 1,
+   "veces_max": 1
+  }
+ ]
+}

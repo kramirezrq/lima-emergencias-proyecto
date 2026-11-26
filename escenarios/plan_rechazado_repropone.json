@@ -1,0 +1,78 @@
+{
+ "nombre": "plan_rechazado_repropone",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "requiere": [
+  "despachador",
+  "comandante"
+ ],
+ "unidades": [
+  {
+   "id": "BOM-01",
+   "tipo": "bomberos",
+   "nodo": 1,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-02",
+   "tipo": "bomberos",
+   "nodo": 2,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-03",
+   "tipo": "bomberos",
+   "nodo": 5,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-1001",
+   "tipo": "incendio",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "codigo_incendio": 1
+  },
+  {
+   "t": 30,
+   "origen": "simulador",
+   "ev": "PlanRechazado",
+   "plan_id": 1,
+   "motivo": "prefiere otra unidad"
+  },
+  {
+   "t": 40,
+   "origen": "simulador",
+   "ev": "PlanAprobado",
+   "plan_id": 2
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "PlanPropuesto",
+   "antes_de_s": 35,
+   "veces_min": 2
+  },
+  {
+   "ev": "UnidadAsignada",
+   "antes_de_s": 39,
+   "veces_max": 0
+  },
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-1001",
+   "antes_de_s": 45,
+   "veces_min": 2,
+   "campos": {
+    "plan_id": 2
+   }
+  }
+ ]
+}

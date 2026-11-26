@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "origen": "CLI del mismo puerto SesionViva usado por el shell; no es clic nativo",
+  "at": "2026-11-22T12:51:49.784989+00:00",
+  "escenarios": [
+    {
+      "nombre": "aguila_aprobacion_humana",
+      "inicial": {
+        "fallada": false,
+        "resumen": {
+          "nombre": "aguila_aprobacion_humana",
+          "semilla": 42,
+          "tick_s": 1.0,
+          "duracion_s": 240.0,
+          "mensajes": 2,
+          "unidades": [
+            {
+              "id": "AMB-01",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 0,
+              "lon_lat": [
+                -76.98,
+                -12.09
+              ]
+            },
+            {
+              "id": "AMB-02",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 1,
+              "lon_lat": [
+                -76.9765,
+                -12.09
+              ]
+            },
+            {
+              "id": "AMB-03",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 2,
+              "lon_lat": [
+                -76.973,
+                -12.09
+              ]
+            }
+          ],
+          "clinicas": [],
+          "nodos": {
+            "0": [
+              -76.98,
+              -12.09
+            ],
+            "1": [
+              -76.9765,
+              -12.09
+            ],
+            "2": [
+              -76.973,
+              -12.09
+            ],
+            "3": [
+              -76.96950000000001,
+              -12.09
+            ],
+            "4": [
+              -76.98,
+              -12.087
+            ],
+            "5": [
+              -76.9765,
+              -12.087
+            ],
+            "6": [
+              -76.973,
+              -12.087
+            ],
+            "7": [
+              -76.96950000000001,
+              -12.087
+            ],
+            "8": [
+              -76.98,
+              -12.084
+            ],
+            "9": [
+              -76.9765,
+              -12.084
+            ],
+            "10": [
+              -76.973,
+              -12.084
+            ],
+            "11": [
+              -76.96950000000001,
+              -12.084
+            ]
+          },
+          "aristas": {
+            "0": [
+              0,
+              1
+            ],
+            "1": [
+              1,
+              2
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              4,
+              5
+            ],
+            "4": [
+              5,
+              6
+            ],
+            "5": [
+              6,
+              7
+            ],
+            "6": [
+              8,
+              9
+            ],
+            "7": [
+              9,
+              10
+            ],
+            "8": [
+              10,
+              11
+            ],
+            "9": [
+              0,
+              4
+            ],
+            "10": [
+              1,
+              5
+            ],
+            "11": [
+              2,
+              6
+            ],
+            "12": [
+              3,
+              7
+            ],
+            "13": [
+              4,
+              8
+            ],
+            "14": [
+              5,
+              9
+            ],
+            "15": [
+              6,
+              10
+            ],
+            "16": [
+              7,
+              11
+            ]
+          },
+          "sesion_id": "1387283-1795351909869906350-1",
+          "modo": "vivo",
+          "agentes": [
+            "despachador",
+            "comandante",
+            "infraestructura",
+            "triaje",
+            "enlace-de-campo",
+            "clinicas",
+            "AMB-01",
+            "AMB-02",
+            "AMB-03",
+            "bomberos"
+          ],
+          "decisiones_omitidas": 0
+        },
+        "emitidos": [
+          {
+            "t": 0.0,
+            "origen": "clinicas",
+            "ev": "CamasDisponibles",
+            "clinica": "CLI-03",
+            "libres": {
+              "UCI": 1,
+              "EMERG": 4,
+              "GEN": 10
+            }
+          },
+          {
+            "t": 0.0,
+            "origen": "clinicas",
+            "ev": "CamasDisponibles",
+            "clinica": "CLI-05",
+            "libres": {
+              "UCI": 2,
+              "EMERG": 3,
+              "GEN": 8
+            }
+          }
+        ],
+        "reloj": {
+          "t": 0.0,
+          "duracion_s": 240.0,
+          "velocidad": 10.0,
+          "corriendo": false,
+          "terminado": false
+        },
+        "revision": 0
+      },
+      "pasos": [
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 1,
+            "desde": 2,
+            "mensajes": [
+              {
+                "t": 5.0,
+                "origen": "escenario",
+                "ev": "IncidenteReportado",
+                "id": "INC-HUMANO",
+                "tipo": "medico",
+                "nodo": 6,
+                "distrito": "Surco",
+                "gravedad": 4,
+                "nivel_emergencia": 1,
+                "codigo_incendio": null,
+                "triaje": "I",
+                "heridos": 1,
+                "demanda": {}
+              },
+              {
+                "t": 5.0,
+                "origen": "despachador",
+                "ev": "PlanPropuesto",
+                "plan_id": 1,
+                "asignaciones": [
+                  {
+                    "unidad": "AMB-01",
+                    "incidente": "INC-HUMANO",
+                    "tipo_ambulancia": "III"
+                  }
+                ],
+                "flujo": 1,
+                "demanda_total": 1,
+                "deficit": []
+              },
+              {
+                "t": 5.0,
+                "origen": "triaje",
+                "ev": "PrioridadIncidente",
+                "id": "INC-HUMANO",
+                "prioridad_base": 5,
+                "prioridad": 1.0,
+                "orden": 1
+              }
+            ],
+            "reloj": {
+              "t": 5.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "rechazar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 2,
+            "desde": 5,
+            "mensajes": [
+              {
+                "t": 5.0,
+                "origen": "comandante",
+                "ev": "PlanRechazado",
+                "plan_id": 1,
+                "motivo": "ensayo humano de rechazo"
+              },
+              {
+                "t": 5.0,
+                "origen": "despachador",
+                "ev": "PlanPropuesto",
+                "plan_id": 2,
+                "asignaciones": [
+                  {
+                    "unidad": "AMB-01",
+                    "incidente": "INC-HUMANO",
+                    "tipo_ambulancia": "III"
+                  }
+                ],
+                "flujo": 1,
+                "demanda_total": 1,
+                "deficit": []
+              },
+              {
+                "t": 5.0,
+                "origen": "triaje",
+                "ev": "PrioridadIncidente",
+                "id": "INC-HUMANO",
+                "prioridad_base": 5,
+                "prioridad": 1.0,
+                "orden": 1
+              }
+            ],
+            "reloj": {
+              "t": 5.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "aprobar",
+          "respuesta": {
+            "error": "el plan 1 ya no está propuesto"
+          }
+        },
+        {
+          "accion": "aprobar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 3,
+            "desde": 8,
+            "mensajes": [
+              {
+                "t": 5.0,
+                "origen": "comandante",
+                "ev": "PlanAprobado",
+                "plan_id": 2
+              },
+              {
+                "t": 5.0,
+                "origen": "despachador",
+                "ev": "UnidadAsignada",
+                "unidad": "AMB-01",
+                "incidente": "INC-HUMANO",
+                "plan_id": 2,
+                "destino": null,
+                "tipo_ambulancia": "III"
+              }
+            ],
+            "reloj": {
+              "t": 5.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 4,
+            "desde": 10,
+            "mensajes": [
+              {
+                "t": 6.0,
+                "origen": "AMB-01",
+                "ev": "UnidadEn",
+                "unidad": "AMB-01",
+                "nodo": 0,
+                "restante_m": 1078.888888888889
+              }
+            ],
+            "reloj": {
+              "t": 7.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "invalidar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 5,
+            "desde": 11,
+            "mensajes": [
+              {
+                "t": 7.0,
+                "origen": "comandante",
+                "ev": "PlanInvalidado",
+                "plan_id": 2,
+                "motivo": "ensayo humano de detención"
+              },
+              {
+                "t": 7.0,
+                "origen": "despachador",
+                "ev": "PlanPropuesto",
+                "plan_id": 3,
+                "asignaciones": [
+                  {
+                    "unidad": "AMB-01",
+                    "incidente": "INC-HUMANO",
+                    "tipo_ambulancia": "III"
+                  }
+                ],
+                "flujo": 1,
+                "demanda_total": 1,
+                "deficit": []
+              }
+            ],
+            "reloj": {
+              "t": 7.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387283-1795351909869906350-1",
+            "revision": 6,
+            "desde": 13,
+            "mensajes": [],
+            "reloj": {
+              "t": 17.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "reiniciar",
+          "respuesta": {
+            "fallada": false,
+            "resumen": {
+              "nombre": "aguila_aprobacion_humana",
+              "semilla": 42,
+              "tick_s": 1.0,
+              "duracion_s": 240.0,
+              "mensajes": 2,
+              "unidades": [
+                {
+                  "id": "AMB-01",
+                  "tipo": "ambulancia",
+                  "tipo_ambulancia": "III",
+                  "distrito": "Surco",
+                  "nodo": 0,
+                  "lon_lat": [
+                    -76.98,
+                    -12.09
+                  ]
+                },
+                {
+                  "id": "AMB-02",
+                  "tipo": "ambulancia",
+                  "tipo_ambulancia": "III",
+                  "distrito": "Surco",
+                  "nodo": 1,
+                  "lon_lat": [
+                    -76.9765,
+                    -12.09
+                  ]
+                },
+                {
+                  "id": "AMB-03",
+                  "tipo": "ambulancia",
+                  "tipo_ambulancia": "III",
+                  "distrito": "Surco",
+                  "nodo": 2,
+                  "lon_lat": [
+                    -76.973,
+                    -12.09
+                  ]
+                }
+              ],
+              "clinicas": [],
+              "nodos": {
+                "0": [
+                  -76.98,
+                  -12.09
+                ],
+                "1": [
+                  -76.9765,
+                  -12.09
+                ],
+                "2": [
+                  -76.973,
+                  -12.09
+                ],
+                "3": [
+                  -76.96950000000001,
+                  -12.09
+                ],
+                "4": [
+                  -76.98,
+                  -12.087
+                ],
+                "5": [
+                  -76.9765,
+                  -12.087
+                ],
+                "6": [
+                  -76.973,
+                  -12.087
+                ],
+                "7": [
+                  -76.96950000000001,
+                  -12.087
+                ],
+                "8": [
+                  -76.98,
+                  -12.084
+                ],
+                "9": [
+                  -76.9765,
+                  -12.084
+                ],
+                "10": [
+                  -76.973,
+                  -12.084
+                ],
+                "11": [
+                  -76.96950000000001,
+                  -12.084
+                ]
+              },
+              "aristas": {
+                "0": [
+                  0,
+                  1
+                ],
+                "1": [
+                  1,
+                  2
+                ],
+                "2": [
+                  2,
+                  3
+                ],
+                "3": [
+                  4,
+                  5
+                ],
+                "4": [
+                  5,
+                  6
+                ],
+                "5": [
+                  6,
+                  7
+                ],
+                "6": [
+                  8,
+                  9
+                ],
+                "7": [
+                  9,
+                  10
+                ],
+                "8": [
+                  10,
+                  11
+                ],
+                "9": [
+                  0,
+                  4
+                ],
+                "10": [
+                  1,
+                  5
+                ],
+                "11": [
+                  2,
+                  6
+                ],
+                "12": [
+                  3,
+                  7
+                ],
+                "13": [
+                  4,
+                  8
+                ],
+                "14": [
+                  5,
+                  9
+                ],
+                "15": [
+                  6,
+                  10
+                ],
+                "16": [
+                  7,
+                  11
+                ]
+              },
+              "sesion_id": "1387283-1795351909878808510-2",
+              "modo": "vivo",
+              "agentes": [
+                "despachador",
+                "comandante",
+                "infraestructura",
+                "triaje",
+                "enlace-de-campo",
+                "clinicas",
+                "AMB-01",
+                "AMB-02",
+                "AMB-03",
+                "bomberos"
+              ],
+              "decisiones_omitidas": 0
+            },
+            "emitidos": [
+              {
+                "t": 0.0,
+                "origen": "clinicas",
+                "ev": "CamasDisponibles",
+                "clinica": "CLI-03",
+                "libres": {
+                  "UCI": 1,
+                  "EMERG": 4,
+                  "GEN": 10
+                }
+              },
+              {
+                "t": 0.0,
+                "origen": "clinicas",
+                "ev": "CamasDisponibles",
+                "clinica": "CLI-05",
+                "libres": {
+                  "UCI": 2,
+                  "EMERG": 3,
+                  "GEN": 8
+                }
+              }
+            ],
+            "reloj": {
+              "t": 0.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            },
+            "revision": 0
+          }
+        },
+        {
+          "accion": "aprobar",
+          "respuesta": {
+            "error": "sesión antigua: recarga el estado actual antes de actuar"
+          }
+        },
+        {
+          "accion": "cerrar",
+          "respuesta": {
+            "cerrada": true,
+            "mensajes": 2
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "aguila_alertas_en_vivo",
+      "inicial": {
+        "fallada": false,
+        "resumen": {
+          "nombre": "aguila_alertas_en_vivo",
+          "semilla": 42,
+          "tick_s": 1.0,
+          "duracion_s": 240.0,
+          "mensajes": 2,
+          "unidades": [
+            {
+              "id": "AMB-01",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 0,
+              "lon_lat": [
+                -76.98,
+                -12.09
+              ]
+            },
+            {
+              "id": "AMB-02",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 1,
+              "lon_lat": [
+                -76.9765,
+                -12.09
+              ]
+            },
+            {
+              "id": "AMB-03",
+              "tipo": "ambulancia",
+              "tipo_ambulancia": "III",
+              "distrito": "Surco",
+              "nodo": 2,
+              "lon_lat": [
+                -76.973,
+                -12.09
+              ]
+            }
+          ],
+          "clinicas": [],
+          "nodos": {
+            "0": [
+              -76.98,
+              -12.09
+            ],
+            "1": [
+              -76.9765,
+              -12.09
+            ],
+            "2": [
+              -76.973,
+              -12.09
+            ],
+            "3": [
+              -76.96950000000001,
+              -12.09
+            ],
+            "4": [
+              -76.98,
+              -12.087
+            ],
+            "5": [
+              -76.9765,
+              -12.087
+            ],
+            "6": [
+              -76.973,
+              -12.087
+            ],
+            "7": [
+              -76.96950000000001,
+              -12.087
+            ],
+            "8": [
+              -76.98,
+              -12.084
+            ],
+            "9": [
+              -76.9765,
+              -12.084
+            ],
+            "10": [
+              -76.973,
+              -12.084
+            ],
+            "11": [
+              -76.96950000000001,
+              -12.084
+            ]
+          },
+          "aristas": {
+            "0": [
+              0,
+              1
+            ],
+            "1": [
+              1,
+              2
+            ],
+            "2": [
+              2,
+              3
+            ],
+            "3": [
+              4,
+              5
+            ],
+            "4": [
+              5,
+              6
+            ],
+            "5": [
+              6,
+              7
+            ],
+            "6": [
+              8,
+              9
+            ],
+            "7": [
+              9,
+              10
+            ],
+            "8": [
+              10,
+              11
+            ],
+            "9": [
+              0,
+              4
+            ],
+            "10": [
+              1,
+              5
+            ],
+            "11": [
+              2,
+              6
+            ],
+            "12": [
+              3,
+              7
+            ],
+            "13": [
+              4,
+              8
+            ],
+            "14": [
+              5,
+              9
+            ],
+            "15": [
+              6,
+              10
+            ],
+            "16": [
+              7,
+              11
+            ]
+          },
+          "sesion_id": "1387288-1795351909961804686-1",
+          "modo": "vivo",
+          "agentes": [
+            "despachador",
+            "comandante",
+            "infraestructura",
+            "triaje",
+            "enlace-de-campo",
+            "clinicas",
+            "AMB-01",
+            "AMB-02",
+            "AMB-03",
+            "bomberos"
+          ],
+          "decisiones_omitidas": 0
+        },
+        "emitidos": [
+          {
+            "t": 0.0,
+            "origen": "clinicas",
+            "ev": "CamasDisponibles",
+            "clinica": "CLI-03",
+            "libres": {
+              "UCI": 1,
+              "EMERG": 4,
+              "GEN": 10
+            }
+          },
+          {
+            "t": 0.0,
+            "origen": "clinicas",
+            "ev": "CamasDisponibles",
+            "clinica": "CLI-05",
+            "libres": {
+              "UCI": 2,
+              "EMERG": 3,
+              "GEN": 8
+            }
+          }
+        ],
+        "reloj": {
+          "t": 0.0,
+          "duracion_s": 240.0,
+          "velocidad": 10.0,
+          "corriendo": false,
+          "terminado": false
+        },
+        "revision": 0
+      },
+      "pasos": [
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 1,
+            "desde": 2,
+            "mensajes": [
+              {
+                "t": 5.0,
+                "origen": "escenario",
+                "ev": "IncidenteReportado",
+                "id": "INC-HUMANO",
+                "tipo": "medico",
+                "nodo": 6,
+                "distrito": "Surco",
+                "gravedad": 4,
+                "nivel_emergencia": 1,
+                "codigo_incendio": null,
+                "triaje": "I",
+                "heridos": 1,
+                "demanda": {}
+              },
+              {
+                "t": 5.0,
+                "origen": "triaje",
+                "ev": "PrioridadIncidente",
+                "id": "INC-HUMANO",
+                "prioridad_base": 5,
+                "prioridad": 1.0,
+                "orden": 1
+              },
+              {
+                "t": 5.0,
+                "origen": "despachador",
+                "ev": "PlanPropuesto",
+                "plan_id": 1,
+                "asignaciones": [
+                  {
+                    "unidad": "AMB-01",
+                    "incidente": "INC-HUMANO",
+                    "tipo_ambulancia": "III"
+                  }
+                ],
+                "flujo": 1,
+                "demanda_total": 1,
+                "deficit": []
+              }
+            ],
+            "reloj": {
+              "t": 5.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "aprobar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 2,
+            "desde": 5,
+            "mensajes": [
+              {
+                "t": 5.0,
+                "origen": "comandante",
+                "ev": "PlanAprobado",
+                "plan_id": 1
+              },
+              {
+                "t": 5.0,
+                "origen": "despachador",
+                "ev": "UnidadAsignada",
+                "unidad": "AMB-01",
+                "incidente": "INC-HUMANO",
+                "plan_id": 1,
+                "destino": null,
+                "tipo_ambulancia": "III"
+              }
+            ],
+            "reloj": {
+              "t": 5.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 3,
+            "desde": 7,
+            "mensajes": [
+              {
+                "t": 6.0,
+                "origen": "AMB-01",
+                "ev": "UnidadEn",
+                "unidad": "AMB-01",
+                "nodo": 0,
+                "restante_m": 1078.888888888889
+              }
+            ],
+            "reloj": {
+              "t": 7.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 4,
+            "desde": 8,
+            "mensajes": [
+              {
+                "t": 12.0,
+                "origen": "escenario",
+                "ev": "OrdenCierre",
+                "arista": 0,
+                "motivo": "obra simulada autorizada",
+                "duracion_s": 40.0,
+                "emisor": "MML"
+              },
+              {
+                "t": 12.0,
+                "origen": "infraestructura",
+                "ev": "CalleCerrada",
+                "arista": 0,
+                "motivo": "obra simulada autorizada",
+                "emisor": "MML",
+                "latencia_s": 45.0,
+                "confiabilidad": 0.9
+              }
+            ],
+            "reloj": {
+              "t": 13.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 5,
+            "desde": 10,
+            "mensajes": [
+              {
+                "t": 15.0,
+                "origen": "escenario",
+                "ev": "MensajeRadio",
+                "unidad": "AMB-01",
+                "texto": "DUDOSO: aviso simulado sin modelo conectado; revisar antes de actuar"
+              },
+              {
+                "t": 15.0,
+                "origen": "enlace-de-campo",
+                "ev": "ReporteDeCampo",
+                "unidad": "AMB-01",
+                "categoria": "Otro",
+                "nodo": null,
+                "detalle": "DUDOSO: aviso simulado sin modelo conectado; revisar antes de actuar",
+                "confianza": 0.0
+              }
+            ],
+            "reloj": {
+              "t": 16.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": true,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 6,
+            "desde": 12,
+            "mensajes": [
+              {
+                "t": 20.0,
+                "origen": "enlace-de-campo",
+                "ev": "OrdenConfirmada",
+                "unidad": "AMB-01",
+                "incidente": "INC-HUMANO",
+                "intentos": 2
+              },
+              {
+                "t": 37.0,
+                "origen": "enlace-de-campo",
+                "ev": "UnidadSinSenal",
+                "unidad": "AMB-01",
+                "ultimo_nodo": 0,
+                "silencio_s": 31.0
+              },
+              {
+                "t": 37.0,
+                "origen": "despachador",
+                "ev": "PlanInvalidado",
+                "plan_id": 1,
+                "motivo": "cambió la disponibilidad de la flota"
+              },
+              {
+                "t": 37.0,
+                "origen": "despachador",
+                "ev": "PlanPropuesto",
+                "plan_id": 2,
+                "asignaciones": [
+                  {
+                    "unidad": "AMB-02",
+                    "incidente": "INC-HUMANO",
+                    "tipo_ambulancia": "III"
+                  }
+                ],
+                "flujo": 1,
+                "demanda_total": 1,
+                "deficit": []
+              }
+            ],
+            "reloj": {
+              "t": 40.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "avanzar",
+          "respuesta": {
+            "sesion_id": "1387288-1795351909961804686-1",
+            "revision": 7,
+            "desde": 16,
+            "mensajes": [
+              {
+                "t": 52.0,
+                "origen": "infraestructura",
+                "ev": "CalleReabierta",
+                "arista": 0
+              }
+            ],
+            "reloj": {
+              "t": 53.0,
+              "duracion_s": 240.0,
+              "velocidad": 10.0,
+              "corriendo": false,
+              "terminado": false
+            }
+          }
+        },
+        {
+          "accion": "cerrar",
+          "respuesta": {
+            "cerrada": true,
+            "mensajes": 17
+          }
+        }
+      ]
+    }
+  ]
+}

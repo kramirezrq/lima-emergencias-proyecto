@@ -1,0 +1,88 @@
+{"t":0.0,"origen":"demo","ev":"IncidenteReportado","id":"INC-01","tipo":"medico","nodo":6,"distrito":"Surco","gravedad":5,"nivel_emergencia":1,"codigo_incendio":null,"triaje":null,"heridos":0,"demanda":{}}
+{"t":0.0,"origen":"demo","ev":"UnidadAsignada","unidad":"AMB-01","incidente":"INC-01","plan_id":null,"destino":null,"tipo_ambulancia":"III"}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=1034.4444444444443
+{"t":5.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":1034.4444444444443}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=978.8888888888889
+{"t":10.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":978.8888888888889}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=923.3333333333334
+{"t":15.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":923.3333333333334}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=867.7777777777778
+{"t":20.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":867.7777777777778}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=812.2222222222222
+{"t":25.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":812.2222222222222}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=0 restante_m=756.6666666666667
+{"t":30.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":0,"restante_m":756.6666666666667}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=701.1111111111111
+{"t":35.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":701.1111111111111}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=645.5555555555555
+{"t":40.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":645.5555555555555}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=590.0
+{"t":45.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":590.0}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=534.4444444444445
+{"t":50.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":534.4444444444445}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=478.8888888888889
+{"t":55.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":478.8888888888889}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=1 restante_m=423.33333333333337
+{"t":60.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":1,"restante_m":423.33333333333337}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=367.7777777777778
+{"t":65.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":367.7777777777778}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=312.2222222222223
+{"t":70.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":312.2222222222223}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=256.6666666666667
+{"t":75.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":256.6666666666667}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=201.11111111111114
+{"t":80.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":201.11111111111114}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=145.5555555555556
+{"t":85.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":145.5555555555556}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=90.0
+{"t":90.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":90.0}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=34.44444444444446
+{"t":95.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":34.44444444444446}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=0.0
+{"t":100.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":0.0}
+{"t":100.0,"origen":"demo","ev":"ReservaSolicitud","unidad":"AMB-01","incidente":"INC-01","especialidad":"UCI","riesgo_vital":true}
+{"t":100.0,"origen":"demo","ev":"Derivacion","de":"CLI-LLENA","a":"CLI-03","motivo":"sin cupo Uci"}
+{"t":100.0,"origen":"demo","ev":"CamaReservada","clinica":"CLI-03","cama":"Uci-1","incidente":"INC-01"}
+{"t":100.0,"origen":"demo","ev":"CamasDisponibles","clinica":"CLI-03","libres":{"UCI":0,"EMERG":1,"GEN":1}}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=1090.0
+{"t":105.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":1090.0}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=1034.4444444444443
+{"t":110.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":1034.4444444444443}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=978.8888888888889
+{"t":115.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":978.8888888888889}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=923.3333333333334
+{"t":120.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":923.3333333333334}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=867.7777777777778
+{"t":125.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":867.7777777777778}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=812.2222222222222
+{"t":130.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":812.2222222222222}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=6 restante_m=756.6666666666667
+{"t":135.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":6,"restante_m":756.6666666666667}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=701.1111111111111
+{"t":140.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":701.1111111111111}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=645.5555555555555
+{"t":145.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":645.5555555555555}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=590.0
+{"t":150.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":590.0}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=534.4444444444445
+{"t":155.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":534.4444444444445}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=478.8888888888889
+{"t":160.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":478.8888888888889}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=5 restante_m=423.33333333333337
+{"t":165.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":5,"restante_m":423.33333333333337}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=367.7777777777778
+{"t":170.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":367.7777777777778}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=312.2222222222223
+{"t":175.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":312.2222222222223}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=256.6666666666667
+{"t":180.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":256.6666666666667}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=201.11111111111114
+{"t":185.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":201.11111111111114}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=145.5555555555556
+{"t":190.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":145.5555555555556}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=90.0
+{"t":195.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":90.0}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=9 restante_m=34.44444444444446
+{"t":200.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":9,"restante_m":34.44444444444446}
+ INFO agente_ambulancia::servicio: posición unidad=AMB-01 nodo=8 restante_m=0.0
+{"t":205.0,"origen":"demo","ev":"UnidadEn","unidad":"AMB-01","nodo":8,"restante_m":0.0}

@@ -1,0 +1,46 @@
+{
+  "nombre": "aguila_bomberos_supervisado",
+  "semilla": 42,
+  "tick_s": 1.0,
+  "duracion_s": 600.0,
+  "requiere": [
+    "despachador",
+    "comandante",
+    "bomberos"
+  ],
+  "unidades": [
+    {
+      "id": "BOM-01",
+      "tipo": "bomberos",
+      "nodo": 0,
+      "distrito": "Surco"
+    },
+    {
+      "id": "BOM-02",
+      "tipo": "bomberos",
+      "nodo": 0,
+      "distrito": "Surco"
+    },
+    {
+      "id": "BOM-03",
+      "tipo": "bomberos",
+      "nodo": 0,
+      "distrito": "Surco"
+    }
+  ],
+  "entradas": [
+    {
+      "t": 10,
+      "origen": "simulador",
+      "ev": "IncidenteReportado",
+      "id": "INC-1001",
+      "tipo": "incendio",
+      "nodo": 11,
+      "distrito": "Surco",
+      "gravedad": 4,
+      "nivel_emergencia": 1,
+      "codigo_incendio": 1
+    }
+  ],
+  "esperados": []
+}

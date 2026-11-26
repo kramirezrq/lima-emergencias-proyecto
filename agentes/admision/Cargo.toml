@@ -1,0 +1,18 @@
+
+[package]
+name = "agente-admision"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+
+serde_json.workspace = true
+strsim = "0.11"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "multipart", "json", "rustls-tls"] }
+
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }

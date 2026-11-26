@@ -1,0 +1,26 @@
+[package]
+name = "aguila"
+version = "0.1.0"
+edition = "2021"
+description = "Águila: consola del Comandante (shell Tauri sobre lima-aguila-nucleo)"
+publish = false
+
+# Fuera del workspace raíz (ver `exclude` en ../../Cargo.toml): compilar Tauri exige WebView2 en
+# Windows y webkit2gtk en Linux. Este [workspace] vacío le da su propio Cargo.lock y target/.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lima-contratos = { path = "../../contratos" }
+lima-aguila-nucleo = { path = "../aguila-nucleo" }
+
+tokio = { version = "1", features = ["sync", "time"] }
+
+[profile.release]
+codegen-units = 1
+lto = true

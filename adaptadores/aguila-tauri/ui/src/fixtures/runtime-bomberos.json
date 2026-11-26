@@ -1,0 +1,748 @@
+{
+  "origen": "CLI del mismo puerto SesionViva del shell; no es clic nativo",
+  "at": "2026-11-22T12:51:50.098667+00:00",
+  "inicial": {
+    "fallada": false,
+    "resumen": {
+      "nombre": "aguila_bomberos_supervisado",
+      "semilla": 42,
+      "tick_s": 1.0,
+      "duracion_s": 600.0,
+      "mensajes": 5,
+      "unidades": [
+        {
+          "id": "BOM-01",
+          "tipo": "bomberos",
+          "tipo_ambulancia": null,
+          "distrito": "Surco",
+          "nodo": 0,
+          "lon_lat": [
+            -76.98,
+            -12.09
+          ]
+        },
+        {
+          "id": "BOM-02",
+          "tipo": "bomberos",
+          "tipo_ambulancia": null,
+          "distrito": "Surco",
+          "nodo": 0,
+          "lon_lat": [
+            -76.98,
+            -12.09
+          ]
+        },
+        {
+          "id": "BOM-03",
+          "tipo": "bomberos",
+          "tipo_ambulancia": null,
+          "distrito": "Surco",
+          "nodo": 0,
+          "lon_lat": [
+            -76.98,
+            -12.09
+          ]
+        }
+      ],
+      "clinicas": [],
+      "nodos": {
+        "0": [
+          -76.98,
+          -12.09
+        ],
+        "1": [
+          -76.9765,
+          -12.09
+        ],
+        "2": [
+          -76.973,
+          -12.09
+        ],
+        "3": [
+          -76.96950000000001,
+          -12.09
+        ],
+        "4": [
+          -76.98,
+          -12.087
+        ],
+        "5": [
+          -76.9765,
+          -12.087
+        ],
+        "6": [
+          -76.973,
+          -12.087
+        ],
+        "7": [
+          -76.96950000000001,
+          -12.087
+        ],
+        "8": [
+          -76.98,
+          -12.084
+        ],
+        "9": [
+          -76.9765,
+          -12.084
+        ],
+        "10": [
+          -76.973,
+          -12.084
+        ],
+        "11": [
+          -76.96950000000001,
+          -12.084
+        ]
+      },
+      "aristas": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          4,
+          5
+        ],
+        "4": [
+          5,
+          6
+        ],
+        "5": [
+          6,
+          7
+        ],
+        "6": [
+          8,
+          9
+        ],
+        "7": [
+          9,
+          10
+        ],
+        "8": [
+          10,
+          11
+        ],
+        "9": [
+          0,
+          4
+        ],
+        "10": [
+          1,
+          5
+        ],
+        "11": [
+          2,
+          6
+        ],
+        "12": [
+          3,
+          7
+        ],
+        "13": [
+          4,
+          8
+        ],
+        "14": [
+          5,
+          9
+        ],
+        "15": [
+          6,
+          10
+        ],
+        "16": [
+          7,
+          11
+        ]
+      },
+      "sesion_id": "1387294-1795351910086960462-1",
+      "modo": "vivo",
+      "agentes": [
+        "despachador",
+        "comandante",
+        "infraestructura",
+        "triaje",
+        "enlace-de-campo",
+        "clinicas",
+        "bomberos:BOM-01",
+        "bomberos:BOM-02",
+        "bomberos:BOM-03",
+        "bomberos"
+      ],
+      "decisiones_omitidas": 0
+    },
+    "emitidos": [
+      {
+        "t": 0.0,
+        "origen": "bomberos:BOM-02",
+        "ev": "UnidadEn",
+        "unidad": "BOM-02",
+        "nodo": 0,
+        "restante_m": 0.0
+      },
+      {
+        "t": 0.0,
+        "origen": "bomberos:BOM-03",
+        "ev": "UnidadEn",
+        "unidad": "BOM-03",
+        "nodo": 0,
+        "restante_m": 0.0
+      },
+      {
+        "t": 0.0,
+        "origen": "bomberos:BOM-01",
+        "ev": "UnidadEn",
+        "unidad": "BOM-01",
+        "nodo": 0,
+        "restante_m": 0.0
+      },
+      {
+        "t": 0.0,
+        "origen": "clinicas",
+        "ev": "CamasDisponibles",
+        "clinica": "CLI-03",
+        "libres": {
+          "UCI": 1,
+          "EMERG": 4,
+          "GEN": 10
+        }
+      },
+      {
+        "t": 0.0,
+        "origen": "clinicas",
+        "ev": "CamasDisponibles",
+        "clinica": "CLI-05",
+        "libres": {
+          "UCI": 2,
+          "EMERG": 3,
+          "GEN": 8
+        }
+      }
+    ],
+    "reloj": {
+      "t": 0.0,
+      "duracion_s": 600.0,
+      "velocidad": 10.0,
+      "corriendo": false,
+      "terminado": false
+    },
+    "revision": 0
+  },
+  "pasos": [
+    {
+      "accion": "avanzar",
+      "respuesta": {
+        "sesion_id": "1387294-1795351910086960462-1",
+        "revision": 1,
+        "desde": 5,
+        "mensajes": [
+          {
+            "t": 10.0,
+            "origen": "simulador",
+            "ev": "IncidenteReportado",
+            "id": "INC-1001",
+            "tipo": "incendio",
+            "nodo": 11,
+            "distrito": "Surco",
+            "gravedad": 4,
+            "nivel_emergencia": 1,
+            "codigo_incendio": 1,
+            "triaje": null,
+            "heridos": 0,
+            "demanda": {}
+          },
+          {
+            "t": 10.0,
+            "origen": "despachador",
+            "ev": "PlanPropuesto",
+            "plan_id": 1,
+            "asignaciones": [
+              {
+                "unidad": "BOM-01",
+                "incidente": "INC-1001",
+                "tipo_ambulancia": null
+              },
+              {
+                "unidad": "BOM-02",
+                "incidente": "INC-1001",
+                "tipo_ambulancia": null
+              }
+            ],
+            "flujo": 2,
+            "demanda_total": 2,
+            "deficit": []
+          },
+          {
+            "t": 10.0,
+            "origen": "triaje",
+            "ev": "PrioridadIncidente",
+            "id": "INC-1001",
+            "prioridad_base": 5,
+            "prioridad": 1.0,
+            "orden": 1
+          }
+        ],
+        "reloj": {
+          "t": 10.0,
+          "duracion_s": 600.0,
+          "velocidad": 10.0,
+          "corriendo": false,
+          "terminado": false
+        }
+      }
+    },
+    {
+      "accion": "aprobar",
+      "respuesta": {
+        "sesion_id": "1387294-1795351910086960462-1",
+        "revision": 2,
+        "desde": 8,
+        "mensajes": [
+          {
+            "t": 10.0,
+            "origen": "comandante",
+            "ev": "PlanAprobado",
+            "plan_id": 1
+          },
+          {
+            "t": 10.0,
+            "origen": "despachador",
+            "ev": "UnidadAsignada",
+            "unidad": "BOM-01",
+            "incidente": "INC-1001",
+            "plan_id": 1,
+            "destino": null,
+            "tipo_ambulancia": null
+          },
+          {
+            "t": 10.0,
+            "origen": "despachador",
+            "ev": "UnidadAsignada",
+            "unidad": "BOM-02",
+            "incidente": "INC-1001",
+            "plan_id": 1,
+            "destino": null,
+            "tipo_ambulancia": null
+          },
+          {
+            "t": 10.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1800.0
+          },
+          {
+            "t": 10.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1800.0
+          }
+        ],
+        "reloj": {
+          "t": 10.0,
+          "duracion_s": 600.0,
+          "velocidad": 10.0,
+          "corriendo": true,
+          "terminado": false
+        }
+      }
+    },
+    {
+      "accion": "avanzar",
+      "respuesta": {
+        "sesion_id": "1387294-1795351910086960462-1",
+        "revision": 3,
+        "desde": 13,
+        "mensajes": [
+          {
+            "t": 11.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1788.888888888889
+          },
+          {
+            "t": 11.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1788.888888888889
+          },
+          {
+            "t": 12.0,
+            "origen": "enlace-de-campo",
+            "ev": "OrdenConfirmada",
+            "unidad": "BOM-01",
+            "incidente": "INC-1001",
+            "intentos": 1
+          },
+          {
+            "t": 12.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1777.7777777777778
+          },
+          {
+            "t": 12.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1777.7777777777778
+          },
+          {
+            "t": 13.0,
+            "origen": "enlace-de-campo",
+            "ev": "OrdenConfirmada",
+            "unidad": "BOM-02",
+            "incidente": "INC-1001",
+            "intentos": 1
+          },
+          {
+            "t": 13.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1766.6666666666667
+          },
+          {
+            "t": 13.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1766.6666666666667
+          },
+          {
+            "t": 14.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1755.5555555555557
+          },
+          {
+            "t": 14.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1755.5555555555557
+          },
+          {
+            "t": 15.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1744.4444444444443
+          },
+          {
+            "t": 15.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1744.4444444444443
+          },
+          {
+            "t": 15.0,
+            "origen": "bomberos:BOM-03",
+            "ev": "UnidadEn",
+            "unidad": "BOM-03",
+            "nodo": 0,
+            "restante_m": 0.0
+          },
+          {
+            "t": 16.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1733.3333333333333
+          },
+          {
+            "t": 16.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1733.3333333333333
+          },
+          {
+            "t": 17.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1722.2222222222222
+          },
+          {
+            "t": 17.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1722.2222222222222
+          },
+          {
+            "t": 18.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1711.111111111111
+          },
+          {
+            "t": 18.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1711.111111111111
+          },
+          {
+            "t": 19.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1700.0
+          },
+          {
+            "t": 19.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1700.0
+          },
+          {
+            "t": 20.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1688.888888888889
+          },
+          {
+            "t": 20.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1688.888888888889
+          },
+          {
+            "t": 21.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1677.7777777777778
+          },
+          {
+            "t": 21.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1677.7777777777778
+          },
+          {
+            "t": 22.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1666.6666666666667
+          },
+          {
+            "t": 22.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1666.6666666666667
+          },
+          {
+            "t": 23.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1655.5555555555557
+          },
+          {
+            "t": 23.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1655.5555555555557
+          },
+          {
+            "t": 24.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1644.4444444444443
+          },
+          {
+            "t": 24.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1644.4444444444443
+          },
+          {
+            "t": 25.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 1633.3333333333333
+          },
+          {
+            "t": 25.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 1633.3333333333333
+          }
+        ],
+        "reloj": {
+          "t": 25.0,
+          "duracion_s": 600.0,
+          "velocidad": 10.0,
+          "corriendo": true,
+          "terminado": false
+        }
+      }
+    },
+    {
+      "accion": "invalidar",
+      "respuesta": {
+        "sesion_id": "1387294-1795351910086960462-1",
+        "revision": 4,
+        "desde": 46,
+        "mensajes": [
+          {
+            "t": 25.0,
+            "origen": "comandante",
+            "ev": "PlanInvalidado",
+            "plan_id": 1,
+            "motivo": "detener F03"
+          },
+          {
+            "t": 25.0,
+            "origen": "despachador",
+            "ev": "PlanPropuesto",
+            "plan_id": 2,
+            "asignaciones": [
+              {
+                "unidad": "BOM-01",
+                "incidente": "INC-1001",
+                "tipo_ambulancia": null
+              },
+              {
+                "unidad": "BOM-02",
+                "incidente": "INC-1001",
+                "tipo_ambulancia": null
+              }
+            ],
+            "flujo": 2,
+            "demanda_total": 2,
+            "deficit": []
+          }
+        ],
+        "reloj": {
+          "t": 25.0,
+          "duracion_s": 600.0,
+          "velocidad": 10.0,
+          "corriendo": false,
+          "terminado": false
+        }
+      }
+    },
+    {
+      "accion": "avanzar",
+      "respuesta": {
+        "sesion_id": "1387294-1795351910086960462-1",
+        "revision": 5,
+        "desde": 48,
+        "mensajes": [
+          {
+            "t": 26.0,
+            "origen": "bomberos:BOM-02",
+            "ev": "UnidadEn",
+            "unidad": "BOM-02",
+            "nodo": 0,
+            "restante_m": 0.0
+          },
+          {
+            "t": 26.0,
+            "origen": "bomberos",
+            "ev": "Deficit",
+            "incidente": "INC-1001",
+            "tipo": "bomberos",
+            "pedidas": 2,
+            "asignadas": 0,
+            "faltan": 2
+          },
+          {
+            "t": 26.0,
+            "origen": "bomberos:BOM-01",
+            "ev": "UnidadEn",
+            "unidad": "BOM-01",
+            "nodo": 0,
+            "restante_m": 0.0
+          },
+          {
+            "t": 30.0,
+            "origen": "bomberos:BOM-03",
+            "ev": "UnidadEn",
+            "unidad": "BOM-03",
+            "nodo": 0,
+            "restante_m": 0.0
+          }
+        ],
+        "reloj": {
+          "t": 40.0,
+          "duracion_s": 600.0,
+          "velocidad": 10.0,
+          "corriendo": false,
+          "terminado": false
+        }
+      }
+    },
+    {
+      "accion": "cerrar",
+      "respuesta": {
+        "cerrada": true,
+        "mensajes": 52
+      }
+    }
+  ]
+}

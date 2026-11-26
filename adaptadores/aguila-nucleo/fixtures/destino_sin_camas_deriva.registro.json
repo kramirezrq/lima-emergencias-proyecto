@@ -1,0 +1,82 @@
+[
+  {
+    "clinica": "CLI-03",
+    "ev": "CamasDisponibles",
+    "libres": {
+      "EMERG": 2,
+      "GEN": 5,
+      "UCI": 0
+    },
+    "origen": "clinica-falsa-CLI-03",
+    "t": 0.0
+  },
+  {
+    "codigo_incendio": null,
+    "demanda": {},
+    "distrito": "Surco",
+    "ev": "IncidenteReportado",
+    "gravedad": 5,
+    "heridos": 0,
+    "id": "INC-201",
+    "nivel_emergencia": 1,
+    "nodo": 6,
+    "origen": "simulador",
+    "t": 10.0,
+    "tipo": "medico",
+    "triaje": "I"
+  },
+  {
+    "ev": "PrioridadIncidente",
+    "id": "INC-201",
+    "orden": 1,
+    "origen": "triaje-falso",
+    "prioridad": 1.0,
+    "prioridad_base": 5,
+    "t": 10.0
+  },
+  {
+    "especialidad": "UCI",
+    "ev": "ReservaSolicitud",
+    "incidente": "INC-201",
+    "origen": "simulador",
+    "riesgo_vital": true,
+    "t": 20.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "a": "CLI-05",
+    "de": "CLI-03",
+    "ev": "Derivacion",
+    "motivo": "sin cupo Uci",
+    "origen": "clinica-falsa-CLI-03",
+    "t": 20.0
+  },
+  {
+    "especialidad": "EMERG",
+    "ev": "ReservaSolicitud",
+    "incidente": "INC-201",
+    "origen": "simulador",
+    "riesgo_vital": true,
+    "t": 30.0,
+    "unidad": "AMB-01"
+  },
+  {
+    "cama": "Emerg-2",
+    "clinica": "CLI-03",
+    "ev": "CamaReservada",
+    "incidente": "INC-201",
+    "origen": "clinica-falsa-CLI-03",
+    "t": 30.0
+  },
+  {
+    "clinica": "CLI-03",
+    "ev": "CamasDisponibles",
+    "libres": {
+      "EMERG": 1,
+      "GEN": 5,
+      "UCI": 0
+    },
+    "origen": "clinica-falsa-CLI-03",
+    "t": 30.0
+  }
+]

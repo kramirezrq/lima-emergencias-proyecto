@@ -1,0 +1,14 @@
+[package]
+name = "agente-cobertura"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+serde_json.workspace = true
+petgraph.workspace = true

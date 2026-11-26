@@ -1,0 +1,143 @@
+{
+  "nombre": "empates_duplicados_y_reporte_invalido",
+  "semilla": 20261117,
+  "tick_s": 1,
+  "duracion_s": 12,
+  "requiere": [
+    "triaje"
+  ],
+  "clinicas": [],
+  "unidades": [],
+  "entradas": [
+    {
+      "ev": "IncidenteReportado",
+      "t": 5,
+      "origen": "admision",
+      "id": "B",
+      "tipo": "robo",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 5,
+      "origen": "admision",
+      "id": "A",
+      "tipo": "robo",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 7,
+      "origen": "admision",
+      "id": "C",
+      "tipo": "rescate",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 8,
+      "origen": "admision",
+      "id": "C",
+      "tipo": "rescate",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 9,
+      "origen": "admision",
+      "id": "INVALIDO",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 4
+    }
+  ],
+  "esperados": [
+    {
+      "ev": "PrioridadIncidente",
+      "veces_min": 6,
+      "veces_max": 6
+    },
+    {
+      "ev": "UnidadAsignada",
+      "veces_max": 0
+    },
+    {
+      "ev": "PlanPropuesto",
+      "veces_max": 0
+    },
+    {
+      "ev": "CamaReservada",
+      "veces_max": 0
+    }
+  ],
+  "salidas_e6": [
+    {
+      "t": 5,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "B",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 1
+    },
+    {
+      "t": 5,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "A",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 1
+    },
+    {
+      "t": 5,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "B",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 2
+    },
+    {
+      "t": 7,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "C",
+      "prioridad_base": 4,
+      "prioridad": 0.8,
+      "orden": 1
+    },
+    {
+      "t": 7,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "A",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 2
+    },
+    {
+      "t": 7,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "B",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 3
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+ "nombre": "cola_mayor_que_flota",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 60.0,
+ "requiere": [
+  "triaje",
+  "despachador",
+  "comandante"
+ ],
+ "unidades": [
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 4,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-02",
+   "tipo": "ambulancia",
+   "nodo": 6,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-03",
+   "tipo": "ambulancia",
+   "nodo": 8,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-301",
+   "tipo": "medico",
+   "nodo": 0,
+   "distrito": "Surco",
+   "gravedad": 2,
+   "nivel_emergencia": 1,
+   "triaje": "IV"
+  },
+  {
+   "t": 11,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-302",
+   "tipo": "medico",
+   "nodo": 1,
+   "distrito": "Surco",
+   "gravedad": 2,
+   "nivel_emergencia": 1,
+   "triaje": "IV"
+  },
+  {
+   "t": 12,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-303",
+   "tipo": "medico",
+   "nodo": 2,
+   "distrito": "Surco",
+   "gravedad": 3,
+   "nivel_emergencia": 1,
+   "triaje": "III"
+  },
+  {
+   "t": 13,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-304",
+   "tipo": "medico",
+   "nodo": 3,
+   "distrito": "San Borja",
+   "gravedad": 2,
+   "nivel_emergencia": 1,
+   "triaje": "IV"
+  },
+  {
+   "t": 14,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-305",
+   "tipo": "medico",
+   "nodo": 4,
+   "distrito": "Surco",
+   "gravedad": 3,
+   "nivel_emergencia": 1,
+   "triaje": "III"
+  },
+  {
+   "t": 15,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-306",
+   "tipo": "medico",
+   "nodo": 5,
+   "distrito": "Surco",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "triaje": "II"
+  },
+  {
+   "t": 16,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-307",
+   "tipo": "medico",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 3,
+   "nivel_emergencia": 1,
+   "triaje": "III"
+  },
+  {
+   "t": 17,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-308",
+   "tipo": "medico",
+   "nodo": 7,
+   "distrito": "San Borja",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "triaje": "II"
+  },
+  {
+   "t": 18,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-309",
+   "tipo": "medico",
+   "nodo": 8,
+   "distrito": "Surco",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "triaje": "II"
+  },
+  {
+   "t": 19,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-310",
+   "tipo": "medico",
+   "nodo": 9,
+   "distrito": "Surco",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  },
+  {
+   "t": 20,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-311",
+   "tipo": "medico",
+   "nodo": 10,
+   "distrito": "La Molina",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  },
+  {
+   "t": 21,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-312",
+   "tipo": "medico",
+   "nodo": 11,
+   "distrito": "La Molina",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "PrioridadIncidente",
+   "veces_min": 12
+  },
+  {
+   "ev": "PrioridadIncidente",
+   "incidente": "INC-312",
+   "antes_de_s": 60,
+   "veces_min": 1,
+   "campos": {
+    "orden": 1,
+    "prioridad_base": 5
+   }
+  },
+  {
+   "ev": "PrioridadIncidente",
+   "incidente": "INC-301",
+   "antes_de_s": 60,
+   "veces_min": 1,
+   "campos": {
+    "prioridad_base": 2
+   }
+  }
+ ]
+}

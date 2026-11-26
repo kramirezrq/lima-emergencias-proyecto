@@ -1,0 +1,112 @@
+{
+ "nombre": "incendio_codigo_3_deficit",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "requiere": [
+  "despachador",
+  "comandante",
+  "bomberos"
+ ],
+ "unidades": [
+  {
+   "id": "BOM-01",
+   "tipo": "bomberos",
+   "nodo": 1,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-02",
+   "tipo": "bomberos",
+   "nodo": 2,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-03",
+   "tipo": "bomberos",
+   "nodo": 5,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-04",
+   "tipo": "bomberos",
+   "nodo": 9,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-05",
+   "tipo": "bomberos",
+   "nodo": 10,
+   "distrito": "La Molina"
+  },
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 4,
+   "distrito": "Surco",
+   "tipo_ambulancia": "III"
+  },
+  {
+   "id": "AMB-02",
+   "tipo": "ambulancia",
+   "nodo": 8,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "PAT-01",
+   "tipo": "policia",
+   "nodo": 9,
+   "distrito": "Surco"
+  },
+  {
+   "id": "SER-01",
+   "tipo": "serenazgo",
+   "nodo": 0,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-401",
+   "tipo": "incendio",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "codigo_incendio": 3,
+   "heridos": 3
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "PlanPropuesto",
+   "veces_min": 1,
+   "campos": {
+    "demanda_total": 11,
+    "flujo": 8
+   }
+  },
+  {
+   "ev": "Deficit",
+   "incidente": "INC-401",
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "tipo": "bomberos",
+    "pedidas": 8,
+    "asignadas": 5,
+    "faltan": 3
+   }
+  },
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-401",
+   "veces_min": 8,
+   "veces_max": 8
+  }
+ ]
+}

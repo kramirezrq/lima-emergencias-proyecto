@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía del equipo · Lima emergencias</title>
+<style>
+:root{--bg:#F4F1EE;--panel:#fff;--ink:#141414;--muted:#555;--line:#D9D3CC;--brand:#C8102E;--brand-soft:#FBE7EA;--ok:#26683f;--ok-soft:#e3f2ea;--warn:#8a5200;--warn-soft:#fff1d6;--code:#141414;--code-ink:#F4F1EE;--r:12px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--panel:#1F1F1F;--ink:#fff;--muted:#AAA;--line:#444;--brand:#FF6B7F;--brand-soft:#46181f;--ok:#6fcf97;--ok-soft:#14281d;--warn:#f2b45a;--warn-soft:#2e2412;--code:#0b0b0b;--code-ink:#F4F1EE;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif}
+header{background:var(--brand);color:#fff;padding:32px 20px}
+header .w,main,nav .w{max-width:900px;margin:0 auto}
+header h1{margin:0 0 4px;font:800 2rem/1.2 "Archivo","Arial Narrow",sans-serif}
+header p{margin:0;opacity:.95}
+nav{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem}
+nav a:hover,nav a:focus-visible{background:var(--brand-soft);outline:2px solid var(--brand)}
+main{padding:20px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:20px 0}
+h2{margin:0 0 12px;font:800 1.4rem "Archivo","Arial Narrow",sans-serif}
+h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-size:1rem;margin-right:10px}
+h3{margin:20px 0 6px;font-size:1.05rem}
+pre{position:relative;background:var(--code);color:var(--code-ink);padding:14px 16px;border-radius:8px;overflow:auto;font:.88rem/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em;background:var(--brand-soft);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+button.cp{position:absolute;top:6px;right:6px;background:#333;color:#fff;border:0;border-radius:6px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+button.cp:focus-visible{outline:2px solid #fff}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--brand-soft)}
+.box{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.stop{border-left-color:var(--brand);background:var(--brand-soft)}
+ol.pasos{padding-left:22px}
+ol.pasos li{margin:8px 0}
+footer{max-width:900px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Guía del equipo · Lima emergencias</h1>
+<p>Cómo instalar, trabajar en grupo y entregar tu agente. ESAN · Algoritmos y Diseño de Algoritmos.</p>
+</div></header>
+<nav aria-label="Secciones"><div class="w">
+<a href="#idea">La idea</a><a href="#instalar">1 Instalar</a><a href="#clonar">2 Clonar</a><a href="#rama">3 Rama</a><a href="#codigo">4 Programar</a><a href="#probar">5 Probar</a><a href="#subir">6 Subir</a><a href="#reglas">Reglas</a><a href="#aguila">Águila</a><a href="#fallos">Si falla</a>
+</div></nav>
+<main>
+
+<section id="idea">
+<h2>La idea en un minuto</h2>
+<p>El profesor entrega el <strong>núcleo</strong> (Hito 0): tipos y eventos, un simulador, agentes falsos, el mapa de Surco y 15 escenarios. Cada equipo programa <strong>un agente</strong> (una carpeta en <code>agentes/</code>) que recibe un mensaje y responde con eventos. Nadie edita lo de otro equipo.</p>
+<table>
+<tr><th>Equipo</th><th>Agente</th><th>Crate (para <code>cargo test -p</code>)</th><th>Documento</th></tr>
+<tr><td>E1</td><td>Ambulancia</td><td><code>agente-ambulancia</code></td><td><code>docs/agentes/E1-ambulancia.md</code></td></tr>
+<tr><td>E2</td><td>Bomberos</td><td><code>agente-bomberos</code></td><td><code>docs/agentes/E2-bomberos.md</code></td></tr>
+<tr><td>E3</td><td>Policía e Infraestructura</td><td><code>agente-policia</code>, <code>agente-infraestructura</code></td><td><code>E3-policia.md</code>, <code>E3-infraestructura.md</code></td></tr>
+<tr><td>E4</td><td>Serenazgo y Cobertura</td><td><code>agente-serenazgo</code>, <code>agente-cobertura</code></td><td><code>E4-serenazgo.md</code>, <code>E4-cobertura.md</code></td></tr>
+<tr><td>E5</td><td>Despachador</td><td><code>agente-despachador</code></td><td><code>E5-despachador.md</code></td></tr>
+<tr><td>E6</td><td>Triaje</td><td><code>agente-triaje</code></td><td><code>E6-triaje.md</code></td></tr>
+<tr><td>E7</td><td>Consenso</td><td><code>agente-consenso</code></td><td><code>E7-consenso.md</code></td></tr>
+<tr><td>E8</td><td>Admisión y Comandante (Águila)</td><td><code>agente-admision</code>, <code>agente-comandante</code></td><td><code>E8-admision.md</code>, <code>E8-comandante.md</code></td></tr>
+<tr><td>E9</td><td>Clínicas</td><td><code>agente-clinicas</code></td><td><code>E9-clinicas.md</code></td></tr>
+<tr><td>E10</td><td>Enlace de campo</td><td><code>agente-enlace-de-campo</code></td><td><code>E10-enlace-de-campo.md</code></td></tr>
+</table>
+</section>
+
+<section id="instalar">
+<h2><span class="n">1</span>Instalar (una vez por persona)</h2>
+<p>Sistema: Windows 10 u 11. Abre <strong>PowerShell</strong>.</p>
+<table>
+<tr><th>Programa</th><th>Para qué</th></tr>
+<tr><td><strong>Git</strong> · <a href="https://git-scm.com/download/win">git-scm.com</a></td><td>Bajar y subir el código</td></tr>
+<tr><td><strong>Microsoft C++ Build Tools</strong></td><td>El enlazador que Rust necesita en Windows (pesa varios GB)</td></tr>
+<tr><td><strong>Rust</strong> con cadena <strong>MSVC</strong> · <a href="https://rustup.rs">rustup.rs</a></td><td>Compilador y <code>cargo</code></td></tr>
+<tr><td><strong>VS Code</strong> + extensión <strong>rust-analyzer</strong></td><td>Editor con autocompletado</td></tr>
+<tr><td><strong>Cuenta de GitHub</strong></td><td>El profesor te invita al repositorio privado; ver «Pedir acceso» en el paso 2</td></tr>
+</table>
+<h3>a) Build Tools (hazlo antes que Rust)</h3>
+<pre><code>winget install Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"</code></pre>
+<p>Acepta la ventana de administrador (UAC). Si prefieres el instalador gráfico, marca la carga <em>«Desarrollo para el escritorio con C++»</em>.</p>
+<h3>b) Rust</h3>
+<p>Descarga <code>rustup-init.exe</code> desde rustup.rs, deja las opciones por defecto y luego:</p>
+<pre><code>rustup default stable-msvc</code></pre>
+<div class="box">Si tu <code>rustup</code> dice <code>windows-gnu</code>, algunos paquetes fallan con errores raros. Debe ser <strong>msvc</strong>.</div>
+<h3>c) Comprobar</h3>
+<pre><code>git --version
+rustc --version
+cargo --version
+rustup show active-toolchain</code></pre>
+<p>La última línea debe terminar en <code>msvc</code>. Cierra y abre PowerShell si no encuentra <code>cargo</code>.</p>
+<h3>d) Primera vez con Git</h3>
+<pre><code>git config --global user.name "Tu Nombre"
+git config --global user.email "tu-correo@esan.edu.pe"</code></pre>
+</section>
+
+<section id="clonar">
+<h2><span class="n">2</span>Pedir acceso, clonar y verificar el núcleo</h2>
+<h3>Pedir acceso</h3>
+<p>El repositorio es <strong>privado</strong>: sin invitación, <code>git clone</code> falla con «repository not found».</p>
+<ol class="pasos">
+<li>Crea tu cuenta en <a href="https://github.com/signup">github.com/signup</a> si no la tienes y activa la verificación en dos pasos.</li>
+<li>Envía al profesor, por el canal del curso, tu <strong>usuario de GitHub</strong> (el de <code>github.com/&lt;usuario&gt;</code>), tu <strong>código de equipo</strong> (E1 a E10) y tu nombre completo. Un solo mensaje por persona.</li>
+<li>El profesor te agrega como colaborador. Te llega un <strong>correo de GitHub</strong> o una notificación en <a href="https://github.com/codeplai/lima-emergencias/invitations">github.com/codeplai/lima-emergencias/invitations</a>.</li>
+<li><strong>Acepta la invitación</strong> (botón <em>Accept invitation</em>). Caduca a los 7 días; si venció, pide otra.</li>
+<li>Comprueba abriendo <a href="https://github.com/codeplai/lima-emergencias">github.com/codeplai/lima-emergencias</a> con tu sesión iniciada. Si ves el código, ya puedes clonar.</li>
+<li>La primera vez que hagas <code>git clone</code> o <code>git push</code>, Git abre una ventana para iniciar sesión en GitHub. Entra con tu propia cuenta.</li>
+</ol>
+<h3>Clonar y verificar</h3>
+<pre><code>git clone https://github.com/codeplai/lima-emergencias.git
+cd lima-emergencias
+cargo test --workspace</code></pre>
+<p>La primera compilación tarda unos minutos. Debe terminar sin fallos (las pruebas <code>criterios_de_aceptacion</code> aparecen como <em>ignored</em>: es lo normal).</p>
+<div class="box ok">Si esto pasa, tu PC está lista. Si no, mira <a href="#fallos">Si algo falla</a> antes de pedir ayuda.</div>
+</section>
+
+<section id="rama">
+<h2><span class="n">3</span>Rama del equipo</h2>
+<p>Cada equipo trabaja en <strong>una sola rama</strong>, con este nombre exacto. Nunca se hace <code>push</code> directo a <code>main</code>: lo mantiene el profesor.</p>
+<table>
+<tr><th>Equipo</th><th>Agentes</th><th>Rama</th></tr>
+<tr><td>E1</td><td>Ambulancia</td><td><code>equipo/E1-ambulancia</code></td></tr>
+<tr><td>E2</td><td>Bomberos</td><td><code>equipo/E2-bomberos</code></td></tr>
+<tr><td>E3</td><td>Policía e Infraestructura</td><td><code>equipo/E3-policia-infraestructura</code></td></tr>
+<tr><td>E4</td><td>Serenazgo y Cobertura</td><td><code>equipo/E4-serenazgo-cobertura</code></td></tr>
+<tr><td>E5</td><td>Despachador</td><td><code>equipo/E5-despachador</code></td></tr>
+<tr><td>E6</td><td>Triaje</td><td><code>equipo/E6-triaje</code></td></tr>
+<tr><td>E7</td><td>Consenso</td><td><code>equipo/E7-consenso</code></td></tr>
+<tr><td>E8</td><td>Admisión y Comandante</td><td><code>equipo/E8-admision-comandante</code></td></tr>
+<tr><td>E9</td><td>Clínicas</td><td><code>equipo/E9-clinicas</code></td></tr>
+<tr><td>E10</td><td>Enlace de campo</td><td><code>equipo/E10-enlace-de-campo</code></td></tr>
+</table>
+<h3>Si la rama ya existe en GitHub</h3>
+<p>Otra persona de tu equipo ya la creó:</p>
+<pre><code>git fetch
+git switch equipo/E1-ambulancia</code></pre>
+<h3>Si todavía no existe</h3>
+<p>Eres la primera persona del equipo: créala, súbela y avisa al resto.</p>
+<pre><code>git switch -c equipo/E1-ambulancia
+git push -u origin equipo/E1-ambulancia</code></pre>
+<p>Para trabajar en paralelo sin pisarse, cada persona puede crear una rama hija (<code>equipo/E1-ambulancia-ana</code>) y unirla a la del equipo con un Pull Request.</p>
+</section>
+
+<section id="codigo">
+<h2><span class="n">4</span>Programar tu agente</h2>
+<ol class="pasos">
+<li><strong>Lee</strong> tu documento en <code>docs/agentes/</code>, luego <code>contratos/src/evento.rs</code> y <code>datos/doctrina.json</code>.</li>
+<li><strong>Abre tu crate</strong> en <code>agentes/&lt;tu-agente&gt;/src/lib.rs</code>. Ya trae un agente vacío que implementa <code>Agente</code>.</li>
+<li>Rellena <code>manejar(&amp;mut self, entrada, ctx) -&gt; Vec&lt;Evento&gt;</code>: recibes un <code>Mensaje</code> y devuelves los eventos que publicas. El simulador agrega <code>t</code> y <code>origen</code>.</li>
+<li>Mira el <strong>hito vigente</strong> en <code>docs/hitos/</code>: ahí está qué entrega tu equipo y cuándo se cierra.</li>
+<li>Si tu agente usa el mapa como grafo, conviértelo a <code>petgraph</code> en <strong>tu propio adaptador</strong>. Hay una conversión de referencia en <code>adaptadores/grafo</code>.</li>
+</ol>
+<pre><code>// agentes/ambulancia/src/lib.rs (ya existe, tú completas manejar)
+fn manejar(&amp;mut self, entrada: &amp;Mensaje, ctx: &amp;Contexto) -&gt; Vec&lt;Evento&gt; {
+    // TODO(E1): implementar según docs/agentes/E1-ambulancia.md
+    Vec::new()
+}</code></pre>
+<h3>Hitos</h3>
+<table>
+<tr><th>Hito</th><th>Semana</th><th>Entrega</th></tr>
+<tr><td>1 · Base</td><td>7</td><td>A*, modelo de camas, contrato de asignación, diagnóstico de prioridades, reporte a incidente</td></tr>
+<tr><td>2 · Reglas</td><td>9</td><td>Destino con camas, demandas por tipo, flujo máximo, reservas. <strong>Se congelan los contratos</strong></td></tr>
+<tr><td>3 · Aproximación</td><td>10</td><td>Cobertura, triaje aproximado vs óptimo, derivación</td></tr>
+<tr><td>4 · Concurrencia</td><td>Clase nueva</td><td>Cada agente sobre <code>tokio</code> con canales</td></tr>
+<tr><td>5 · Tolerancia</td><td>14</td><td>Raft completo, reasignación, recuperación de la central</td></tr>
+</table>
+<p>Presentación pública: semana 15 o 16.</p>
+</section>
+
+<section id="probar">
+<h2><span class="n">5</span>Probar</h2>
+<h3>Solo tu agente</h3>
+<pre><code>cargo test -p agente-ambulancia</code></pre>
+<p>Cambia el nombre por el de tu crate (tabla de arriba). En <code>lib.rs</code> hay una prueba <code>criterios_de_aceptacion</code> con <code>#[ignore]</code>: conviértela en pruebas reales con los criterios de tu documento y quita el <code>#[ignore]</code> cuando pasen.</p>
+<h3>Con el simulador y los falsos</h3>
+<p>Inyecta mensajes en el <code>Simulador</code> y usa los agentes falsos de <code>falsos/</code> (<code>TriajeFalso</code> hace de E6, <code>ClinicaFalsa</code> de E9, <code>UnidadFalsa</code>, <code>TranscriptorGrabado</code> e <code>InterpreteGrabado</code> para E10) para no esperar a otros equipos. Mira <code>simulador/tests/escenarios.rs</code> como ejemplo de cómo se arma una corrida.</p>
+<h3>Escenarios dorados</h3>
+<p>Los 15 escenarios están en <code>escenarios/</code>. Dos corren hoy con los falsos; los otros 13 tienen un campo <code>requiere</code> con los agentes reales que esperan, y el runner los salta hasta que existan.</p>
+<h3>Antes de subir</h3>
+<pre><code>cargo fmt -p agente-ambulancia
+cargo clippy -p agente-ambulancia
+cargo test --workspace</code></pre>
+<p>Usa el nombre de <strong>tu</strong> crate. No ejecutes <code>cargo fmt</code> sin <code>-p</code>: reformatearía archivos de otros equipos y del profesor.</p>
+</section>
+
+<section id="subir">
+<h2><span class="n">6</span>Subir y revisar</h2>
+<pre><code>git add agentes/ambulancia
+git commit -m "E1: A* con petgraph como oráculo"
+git push</code></pre>
+<ol class="pasos">
+<li>En GitHub abre un <strong>Pull Request</strong> hacia <code>main</code> (o hacia la rama del equipo si trabajas en una rama hija).</li>
+<li>Otro integrante lo <strong>revisa</strong> antes de unirlo. Nadie une su propio PR sin revisión.</li>
+<li>Para traer lo nuevo del profesor a tu rama:
+<pre><code>git fetch
+git merge origin/main</code></pre></li>
+<li>Commits pequeños y con el código del equipo al inicio: <code>E1: ...</code>.</li>
+</ol>
+</section>
+
+<section id="reglas">
+<h2>Reglas del proyecto</h2>
+<div class="box stop"><strong>No edites <code>contratos</code>.</strong> Si necesitas un evento o campo nuevo, pídelo al profesor. Los contratos se congelan en la semana 9.</div>
+<table>
+<tr><th>Regla</th><th>Qué significa</th></tr>
+<tr><td>Un agente no importa a otro</td><td><code>agentes/*</code> y <code>adaptadores/*</code> dependen solo de <code>lima-contratos</code></td></tr>
+<tr><td>Lenguaje del dominio</td><td><code>Despachador</code>, <code>Doctrina</code>, <code>Incidente</code>. Nada de <code>utils</code>, <code>common</code>, <code>helpers</code></td></tr>
+<tr><td>Tamaño</td><td>Funciones de menos de 50 líneas, archivos de menos de 200, anidación máxima de 3</td></tr>
+<tr><td>Errores</td><td>Tipados con <code>thiserror</code>; <code>unwrap</code> solo en pruebas</td></tr>
+<tr><td>Librerías primero</td><td><code>serde</code>, <code>thiserror</code>, <code>tracing</code>, <code>proptest</code>, <code>petgraph</code>, <code>tokio</code>. Código propio solo donde se aprende: A*, flujo máximo, Raft, aproximación</td></tr>
+<tr><td>Oráculos</td><td><code>petgraph::algo::astar</code> y <code>ford_fulkerson</code> solo en pruebas (<code>dev-dependencies</code>)</td></tr>
+<tr><td>Doctrina</td><td>Los valores de <code>supuestos</code> en <code>doctrina.json</code> no tienen norma pública; los demás sí</td></tr>
+<tr><td>Datos</td><td>Siempre simulados</td></tr>
+</table>
+</section>
+
+<section id="aguila">
+<h2>Águila (opcional)</h2>
+<p>Águila es la consola de escritorio que muestra el simulador sobre el mapa. <strong>No hace falta para programar tu agente.</strong> Solo el equipo E8 la extiende en los hitos 4 y 5.</p>
+<p>Si quieres abrirla, instala <strong>Node.js 22.12 o superior</strong> (<a href="https://nodejs.org">nodejs.org</a>; WebView2 ya viene en Windows 11) y, desde la raíz del repositorio:</p>
+<pre><code>cd adaptadores\aguila-tauri
+npm --prefix ui ci
+ui\node_modules\.bin\tauri dev</code></pre>
+<div class="box">Lanza la CLI desde <code>adaptadores\aguila-tauri</code>. Desde <code>ui\</code> falla con «Couldn't recognize the current folder as a Tauri project». La primera compilación tarda varios minutos. Detalles en <code>adaptadores/aguila-tauri/README.md</code>.</div>
+</section>
+
+<section id="fallos">
+<h2>Si algo falla</h2>
+<table>
+<tr><th>Síntoma</th><th>Qué hacer</th></tr>
+<tr><td><code>linker 'link.exe' not found</code> o <code>link: extra operand</code></td><td>Faltan las Build Tools o usas el <code>link.exe</code> de Git. Instala el paso 1a, abre una PowerShell nueva y comprueba <code>rustup show active-toolchain</code>.</td></tr>
+<tr><td><code>STATUS_ACCESS_VIOLATION</code> al compilar</td><td>Estás en la cadena GNU: <code>rustup default stable-msvc</code>.</td></tr>
+<tr><td><code>cargo</code> no se reconoce</td><td>Cierra y vuelve a abrir la terminal.</td></tr>
+<tr><td><code>git push</code> pide permisos o dice 404</td><td>Aún no aceptaste la invitación al repositorio privado; revisa tu correo de GitHub.</td></tr>
+<tr><td>Conflictos al unir <code>main</code></td><td>Resuélvelos en VS Code, ejecuta <code>cargo test --workspace</code> y haz commit. Si el conflicto está en <code>contratos</code>, avisa al profesor.</td></tr>
+<tr><td>Error de compilación tras <code>git merge origin/main</code></td><td>Probablemente cambió un contrato. Lee el mensaje, revisa <code>contratos/src/evento.rs</code> y pregunta si no queda claro.</td></tr>
+</table>
+</section>
+</main>
+<footer>Guía del curso. Los datos del proyecto son simulados. Repositorio: github.com/codeplai/lima-emergencias</footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='cp';b.type='button';b.textContent='Copiar';
+  b.addEventListener('click',function(){
+    var t=p.querySelector('code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado'},function(){b.textContent='Selecciona y copia'});
+    setTimeout(function(){b.textContent='Copiar'},1500);
+  });
+  p.appendChild(b);
+});
+</script>
+</body>
+</html>

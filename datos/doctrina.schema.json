@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Doctrina de despacho v2",
+  "type": "object",
+  "required": ["version", "fecha", "tiempo_max_respuesta_s", "incidentes", "codigos_incendio", "triaje_nts042", "reglas"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 2 },
+    "fecha": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "supuestos": { "type": "array", "items": { "type": "string" } },
+    "respaldo_normativo": { "type": "object", "additionalProperties": { "type": "string" } },
+    "tiempo_max_respuesta_s": {
+      "type": "object",
+      "required": ["incendio", "accidente", "medico", "fuga_gas", "rescate", "robo", "rina"],
+      "additionalProperties": false,
+      "patternProperties": { "^(incendio|accidente|medico|fuga_gas|rescate|robo|rina)$": { "type": "integer", "minimum": 60 } }
+    },
+    "incidentes": {
+      "type": "object",
+      "required": ["incendio", "accidente", "medico", "fuga_gas", "rescate", "robo", "rina"],
+      "additionalProperties": false,
+      "patternProperties": { "^(incendio|accidente|medico|fuga_gas|rescate|robo|rina)$": { "$ref": "#/$defs/reglaIncidente" } }
+    },
+    "codigos_incendio": {
+      "type": "object",
+      "required": ["1"],
+      "propertyNames": { "pattern": "^[1-5]$" },
+      "additionalProperties": { "$ref": "#/$defs/demanda" }
+    },
+    "triaje_nts042": {
+      "type": "object",
+      "required": ["I", "II", "III", "IV"],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(I|II|III|IV)$": {
+          "type": "object",
+          "required": ["prioridad_base", "ambulancia"],
+          "additionalProperties": false,
+          "properties": {
+            "prioridad_base": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "ambulancia": { "enum": ["I", "II", "III"] }
+          }
+        }
+      }
+    },
+    "reglas": {
+      "type": "object",
+      "required": ["max_unidades_por_incidente", "reserva_minima", "indisponibilidad_base_flota", "permitir_cruce_distrito", "requiere_aprobacion", "permitir_invalidar_plan_aprobado", "nivel_emergencia_max_simulado"],
+      "additionalProperties": false,
+      "properties": {
+        "max_unidades_por_incidente": { "type": "integer", "minimum": 1 },
+        "reserva_minima": { "$ref": "#/$defs/demanda" },
+        "indisponibilidad_base_flota": { "type": "number", "minimum": 0, "maximum": 1 },
+        "permitir_cruce_distrito": {
+          "type": "object",
+          "required": ["serenazgo", "policia", "bomberos", "samu"],
+          "additionalProperties": false,
+          "properties": {
+            "serenazgo": { "enum": ["nunca", "solo_urgencia_misma_provincia", "siempre"] },
+            "policia": { "type": "boolean" },
+            "bomberos": { "type": "boolean" },
+            "samu": { "type": "boolean" }
+          }
+        },
+        "requiere_aprobacion": { "type": "boolean" },
+        "permitir_invalidar_plan_aprobado": { "type": "boolean" },
+        "nivel_emergencia_max_simulado": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    },
+    "enlace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "silencio_max_s": { "type": "number", "exclusiveMinimum": 0 },
+        "confirmacion_max_s": { "type": "number", "exclusiveMinimum": 0 },
+        "reintentos_max": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "perdida_radio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confianza_min": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mejoras": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "demanda": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": { "^(ambulancia|bomberos|policia|serenazgo)$": { "type": "integer", "minimum": 1 } }
+    },
+    "reglaIncidente": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prioridad_base": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "demanda": { "$ref": "#/$defs/demanda" },
+        "opcional": { "$ref": "#/$defs/demanda" },
+        "notificar": { "enum": ["PNP"] }
+      }
+    }
+  }
+}

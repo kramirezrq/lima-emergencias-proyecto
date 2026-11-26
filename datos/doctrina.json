@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "fecha": "2026-11-03",
+  "supuestos": [
+    "tiempo_max_respuesta_s",
+    "incidentes.*.prioridad_base",
+    "incidentes.*.demanda",
+    "codigos_incendio",
+    "triaje_nts042",
+    "reglas.max_unidades_por_incidente",
+    "reglas.reserva_minima",
+    "reglas.indisponibilidad_base_flota",
+    "enlace.*"
+  ],
+  "respaldo_normativo": {
+    "reglas.permitir_cruce_distrito.serenazgo": "Ley 31297, art. 14",
+    "reglas.requiere_aprobacion": "DS 115-2025-PCM, art. 28.11",
+    "reglas.permitir_invalidar_plan_aprobado": "DS 115-2025-PCM, art. 28.11",
+    "reglas.nivel_emergencia_max_simulado": "DS 048-2011-PCM, art. 43.2",
+    "triaje_nts042": "NTS 042-MINSA/DGSP-V.01 (prioridades I a IV); el mapa a la escala 1-5 es propuesta del equipo"
+  },
+  "tiempo_max_respuesta_s": {
+    "medico": 420,
+    "incendio": 480,
+    "accidente": 480,
+    "fuga_gas": 480,
+    "rescate": 480,
+    "robo": 600,
+    "rina": 600
+  },
+  "incidentes": {
+    "incendio":  { "prioridad_base": 5 },
+    "accidente": { "prioridad_base": 4, "demanda": { "ambulancia": 1, "policia": 1, "bomberos": 1 }, "opcional": { "serenazgo": 1 } },
+    "medico":    { },
+    "fuga_gas":  { "prioridad_base": 4, "demanda": { "bomberos": 2, "policia": 1 } },
+    "rescate":   { "prioridad_base": 4, "demanda": { "bomberos": 2, "ambulancia": 1 } },
+    "robo":      { "prioridad_base": 3, "demanda": { "policia": 1 }, "opcional": { "serenazgo": 1 } },
+    "rina":      { "prioridad_base": 2, "demanda": { "serenazgo": 1 }, "notificar": "PNP" }
+  },
+  "codigos_incendio": {
+    "1": { "bomberos": 2 },
+    "2": { "bomberos": 4, "ambulancia": 1 },
+    "3": { "bomberos": 8, "ambulancia": 1, "policia": 1, "serenazgo": 1 }
+  },
+  "triaje_nts042": {
+    "I":   { "prioridad_base": 5, "ambulancia": "III" },
+    "II":  { "prioridad_base": 4, "ambulancia": "III" },
+    "III": { "prioridad_base": 3, "ambulancia": "II" },
+    "IV":  { "prioridad_base": 2, "ambulancia": "I" }
+  },
+  "reglas": {
+    "max_unidades_por_incidente": 12,
+    "reserva_minima": { "ambulancia": 1 },
+    "indisponibilidad_base_flota": 0.30,
+    "permitir_cruce_distrito": { "serenazgo": "solo_urgencia_misma_provincia", "policia": true, "bomberos": true, "samu": true },
+    "requiere_aprobacion": true,
+    "permitir_invalidar_plan_aprobado": true,
+    "nivel_emergencia_max_simulado": 3
+  },
+  "enlace": {
+    "silencio_max_s": 30,
+    "confirmacion_max_s": 10,
+    "reintentos_max": 2,
+    "perdida_radio": 0.05,
+    "confianza_min": 0.6,
+    "mejoras": false
+  }
+}

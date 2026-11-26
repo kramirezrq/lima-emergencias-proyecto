@@ -1,0 +1,18 @@
+[package]
+name = "agente-ambulancia"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+tracing = "0.1"
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+serde_json.workspace = true
+# Oráculo de las pruebas: petgraph::algo::astar (solo aquí, nunca en el agente).
+petgraph.workspace = true
+proptest = "1"
+tracing-subscriber = "0.3"

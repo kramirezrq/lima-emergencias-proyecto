@@ -1,0 +1,47 @@
+name: E6 - Calidad y pruebas Rust
+
+on:
+  push:
+    branches:
+      - "equipo/E6-triaje*"
+  pull_request:
+    branches:
+      - main
+      - "equipo/E6-triaje*"
+
+permissions:
+  contents: read
+
+jobs:
+  cargo-test:
+    name: formato, Clippy y cargo test --workspace
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'equipo/E6-triaje') || startsWith(github.base_ref, 'equipo/E6-triaje')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar Rust estable
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+
+      - name: Verificar formato del agente E6
+        run: cargo fmt -p agente-triaje -- --check
+
+      - name: Analisis estatico de biblioteca, pruebas y ejemplos E6
+        run: cargo clippy -p agente-triaje --all-targets --no-deps --locked -- -D warnings
+
+      - name: Probar workspace completo
+        run: cargo test --workspace --locked
+
+      - name: Reproducir evidencia de la linea base E6
+        run: |
+          cargo run -q -p agente-triaje --example comparar_fifo --locked > /tmp/fifo.csv
+          diff -u agentes/triaje/evidencias/fifo_linea_base.csv /tmp/fifo.csv
+          cargo run -q -p agente-triaje --example trazar_escenario --locked > /tmp/registro.json 2> /tmp/traza.jsonl
+          diff -u agentes/triaje/evidencias/registro_medico.json /tmp/registro.json
+          diff -u agentes/triaje/evidencias/traza_medico.jsonl /tmp/traza.jsonl

@@ -1,0 +1,269 @@
+{
+ "_nota": "Datos de ejemplo; el mapa real lo entrega el profesor en la semana 7",
+ "nodos": [
+  {
+   "id": 0,
+   "lat": -12.09,
+   "lon": -76.98,
+   "nombre": "ESAN"
+  },
+  {
+   "id": 1,
+   "lat": -12.09,
+   "lon": -76.9765,
+   "nombre": "Av. Primavera 1"
+  },
+  {
+   "id": 2,
+   "lat": -12.09,
+   "lon": -76.973,
+   "nombre": "Av. Primavera 2"
+  },
+  {
+   "id": 3,
+   "lat": -12.09,
+   "lon": -76.96950000000001,
+   "nombre": "Jockey Plaza"
+  },
+  {
+   "id": 4,
+   "lat": -12.087,
+   "lon": -76.98,
+   "nombre": "Av. Caminos del Inca 1"
+  },
+  {
+   "id": 5,
+   "lat": -12.087,
+   "lon": -76.9765,
+   "nombre": "Av. Caminos del Inca 2"
+  },
+  {
+   "id": 6,
+   "lat": -12.087,
+   "lon": -76.973,
+   "nombre": "Av. Benavides 1"
+  },
+  {
+   "id": 7,
+   "lat": -12.087,
+   "lon": -76.96950000000001,
+   "nombre": "Av. Benavides 2"
+  },
+  {
+   "id": 8,
+   "lat": -12.084,
+   "lon": -76.98,
+   "nombre": "Clínica norte"
+  },
+  {
+   "id": 9,
+   "lat": -12.084,
+   "lon": -76.9765,
+   "nombre": "Av. El Polo"
+  },
+  {
+   "id": 10,
+   "lat": -12.084,
+   "lon": -76.973,
+   "nombre": "Av. Velasco Astete"
+  },
+  {
+   "id": 11,
+   "lat": -12.084,
+   "lon": -76.96950000000001,
+   "nombre": "Hospital sur"
+  }
+ ],
+ "aristas": [
+  {
+   "id": 0,
+   "u": 0,
+   "v": 1,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 1,
+   "u": 1,
+   "v": 2,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 2,
+   "u": 2,
+   "v": 3,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 3,
+   "u": 4,
+   "v": 5,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 4,
+   "u": 5,
+   "v": 6,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 5,
+   "u": 6,
+   "v": 7,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 6,
+   "u": 8,
+   "v": 9,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 7,
+   "u": 9,
+   "v": 10,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 8,
+   "u": 10,
+   "v": 11,
+   "largo_m": 380,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 9,
+   "u": 0,
+   "v": 4,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 10,
+   "u": 1,
+   "v": 5,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 11,
+   "u": 2,
+   "v": 6,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 12,
+   "u": 3,
+   "v": 7,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 13,
+   "u": 4,
+   "v": 8,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 14,
+   "u": 5,
+   "v": 9,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 15,
+   "u": 6,
+   "v": 10,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  },
+  {
+   "id": 16,
+   "u": 7,
+   "v": 11,
+   "largo_m": 330,
+   "vel_kmh": 40,
+   "abierta": true
+  }
+ ],
+ "zonas": [
+  {
+   "id": 0,
+   "nodo": 0,
+   "distrito": "Surco"
+  },
+  {
+   "id": 1,
+   "nodo": 2,
+   "distrito": "Surco"
+  },
+  {
+   "id": 2,
+   "nodo": 5,
+   "distrito": "Surco"
+  },
+  {
+   "id": 3,
+   "nodo": 7,
+   "distrito": "San Borja"
+  },
+  {
+   "id": 4,
+   "nodo": 9,
+   "distrito": "Surco"
+  },
+  {
+   "id": 5,
+   "nodo": 11,
+   "distrito": "La Molina"
+  }
+ ],
+ "clinicas": [
+  {
+   "id": "CLI-03",
+   "nombre": "Clínica de ejemplo 3",
+   "nodo": 8,
+   "camas": {
+    "UCI": 1,
+    "EMERG": 4,
+    "GEN": 10
+   }
+  },
+  {
+   "id": "CLI-05",
+   "nombre": "Clínica de ejemplo 5",
+   "nodo": 11,
+   "camas": {
+    "UCI": 2,
+    "EMERG": 3,
+    "GEN": 8
+   }
+  }
+ ]
+}

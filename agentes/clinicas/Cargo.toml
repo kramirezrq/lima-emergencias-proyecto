@@ -1,0 +1,22 @@
+[package]
+name = "agente-clinicas"
+version.workspace = true
+edition.workspace = true
+
+[features]
+# Solo para la demo «romper»: agrega `Pabellon::tomar_ingenuo`, que NO es atómico.
+ingenuo = []
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+serde.workspace = true
+thiserror.workspace = true
+tracing = "0.1"
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+lima-adaptadores-grafo = { path = "../../adaptadores/grafo" }
+serde_json.workspace = true
+proptest = "1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }

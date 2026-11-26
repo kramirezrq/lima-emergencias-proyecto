@@ -1,0 +1,38 @@
+{
+  "nombre": "e1_traslado",
+  "semilla": 42,
+  "tick_s": 5.0,
+  "duracion_s": 300.0,
+  "requiere": ["ambulancia"],
+  "clinicas": [
+    { "id": "CLI-03", "libres": { "UCI": 1, "EMERG": 1, "GEN": 1 } }
+  ],
+  "unidades": [
+    { "id": "AMB-01", "tipo": "ambulancia", "nodo": 0, "distrito": "Surco", "tipo_ambulancia": "III" }
+  ],
+  "entradas": [
+    {
+      "t": 0, "origen": "simulador", "ev": "IncidenteReportado", "id": "INC-01",
+      "tipo": "medico", "nodo": 6, "distrito": "Surco", "gravedad": 5, "nivel_emergencia": 1
+    },
+    {
+      "t": 0, "origen": "simulador", "ev": "UnidadAsignada", "unidad": "AMB-01",
+      "incidente": "INC-01", "tipo_ambulancia": "III"
+    }
+  ],
+  "esperados": [
+    {
+      "ev": "UnidadEn", "antes_de_s": 100, "veces_min": 1,
+      "campos": { "unidad": "AMB-01", "nodo": 6, "restante_m": 0.0 }
+    },
+    {
+      "ev": "ReservaSolicitud", "incidente": "INC-01", "veces_min": 1, "veces_max": 1,
+      "campos": { "unidad": "AMB-01", "especialidad": "UCI", "riesgo_vital": true }
+    },
+    { "ev": "CamaReservada", "incidente": "INC-01", "veces_min": 1, "veces_max": 1 },
+    {
+      "ev": "UnidadEn", "antes_de_s": 210, "veces_min": 1,
+      "campos": { "unidad": "AMB-01", "nodo": 8, "restante_m": 0.0 }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[package]
+name = "lima-adaptadores-grafo"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+petgraph.workspace = true
+thiserror.workspace = true

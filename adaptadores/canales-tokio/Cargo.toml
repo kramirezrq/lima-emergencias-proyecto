@@ -1,0 +1,18 @@
+[package]
+name = "lima-adaptadores-canales-tokio"
+version.workspace = true
+edition.workspace = true
+
+# Ejecutor de referencia del Hito 4: cada agente en su tarea tokio, con bandeja acotada y bus de eventos.
+# El tiempo es el del simulador (ticks lógicos), nunca el reloj del sistema.
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+
+[dev-dependencies]
+lima-simulador = { path = "../../simulador" }
+lima-falsos = { path = "../../falsos" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "macros", "time", "test-util"] }

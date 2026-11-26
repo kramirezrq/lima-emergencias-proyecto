@@ -1,0 +1,68 @@
+@import './maqueta.css';
+
+/* Sin esto, `.cons{display:grid}` le gana al atributo `hidden`. */
+[hidden]{display:none!important}
+
+/* Disposición de la consola */
+.cons{display:grid;gap:12px;padding:12px 16px 16px;grid-template-columns:300px minmax(0,1fr) 360px;
+  grid-template-areas:"izq mapa der" "abajo abajo der";grid-template-rows:minmax(460px,calc(100vh - 330px)) auto}
+.izq{grid-area:izq;overflow:auto}.der{grid-area:der}.abajo{grid-area:abajo;display:block}
+.cons>.col{max-height:calc(100vh - 140px);overflow:auto}
+@media (max-width:1240px){.cons{grid-template-columns:260px minmax(0,1fr) 320px}}
+@media (max-width:1080px){.cons{grid-template-columns:1fr;grid-template-areas:"mapa" "izq" "der" "abajo";grid-template-rows:60vh auto}
+  .cons>.col{max-height:none}}
+.mapa{grid-area:mapa}
+#mapa{position:absolute;inset:0}
+.leyenda{z-index:2}.capas{z-index:2}
+#filtros{margin-bottom:8px}
+.log{max-height:260px}
+.ev small{color:var(--muted)}
+.ev.otros .n{color:var(--muted)}
+.nota.aviso{color:var(--warn);font-weight:600}
+.btn[disabled]:hover{border-color:var(--line)}
+
+/* Pantallas secundarias */
+.pagina{padding:12px 16px 40px;max-width:1180px;margin:0 auto}
+.pagina h2{font:800 21px var(--display);color:var(--brand);margin:20px 0 8px;text-transform:uppercase;letter-spacing:.03em}
+.pagina table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.pagina th,.pagina td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pagina th{background:var(--panel2);font-weight:600;position:sticky;top:0}
+.pagina tr.actual td,.pagina tr.mejor td{background:var(--ok-soft)}
+.pagina tr.supuesto td{background:var(--warn-soft)}
+.pagina .kv{max-width:520px;margin:10px 0}.kv.grande{font-size:15px}
+.pagina form{margin:8px 0 12px}
+.btn.num{width:90px;background:var(--panel);color:var(--ink)}
+code{font:400 12px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+
+/* Error visible */
+.error{margin:8px 16px 0;padding:8px 12px;border:1px solid var(--bad);background:var(--bad-soft);color:var(--bad);border-radius:8px;font-weight:600}
+
+/* Marcadores HTML del mapa (etiquetas sin glifos) */
+.marca-mapa{display:flex;align-items:center;gap:4px;font:600 11px var(--body);color:var(--ink);cursor:default;white-space:nowrap}
+.marca-mapa span{paint-order:stroke;-webkit-text-stroke:3px var(--map-bg);text-shadow:0 0 2px var(--map-bg)}
+.marca-mapa.unidad{cursor:pointer}
+.marca-mapa.unidad i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);color:#fff;font:700 11px var(--mono);font-style:normal;box-shadow:0 1px 4px rgb(0 0 0/.3)}
+.marca-mapa.unidad.sel i{outline:3px solid var(--brand);outline-offset:1px}
+.marca-mapa.unidad.averiada i{opacity:.45}
+.marca-mapa.unidad.sin-senal i{border-style:dashed;opacity:.6}
+.marca-mapa.clinica i{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--c-cli);color:#fff;font:800 16px/1 var(--display);font-style:normal}
+.marca-mapa.etiqueta.distrito span{font:700 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--district);opacity:.85}
+.marca-mapa.etiqueta.incidente span{font:700 12px var(--body)}
+.sin-unidades .marca-mapa.unidad,.sin-clinicas .marca-mapa.clinica,.sin-distritos .marca-mapa.distrito{display:none}
+
+/* Controles de MapLibre con la paleta */
+.maplibregl-ctrl-group{background:var(--panel)!important;border:1px solid var(--line)}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--line)!important}
+:root[data-theme="dark"] .maplibregl-ctrl-icon{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .maplibregl-ctrl-icon{filter:invert(1)}}
+.maplibregl-ctrl-attrib{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--muted)}
+.maplibregl-ctrl-attrib a{color:var(--ink)}
+.maplibregl-ctrl-scale{background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);border-color:var(--muted)}
+.mapa .capas{top:10px;left:10px;max-width:calc(100% - 70px)}
+.ev{grid-template-columns:52px 150px 1fr}
+.ev .n{overflow:hidden;text-overflow:ellipsis}
+.pagina td.mono{white-space:nowrap}
+.chip.alerta{border-color:var(--warn);color:var(--warn);font-weight:600}
+.marca-mapa.dudoso i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--warn);color:#fff;border:2px solid var(--panel);font:800 12px var(--mono);font-style:normal}
+.motivo{display:grid;gap:6px;margin-top:8px}
+.motivo input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}

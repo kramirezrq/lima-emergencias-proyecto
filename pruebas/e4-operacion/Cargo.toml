@@ -1,0 +1,15 @@
+[package]
+name = "prueba-e4-operacion"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+lima-simulador = { path = "../../simulador" }
+lima-adaptadores-canales-tokio = { path = "../../adaptadores/canales-tokio" }
+agente-serenazgo = { path = "../../agentes/serenazgo" }
+agente-cobertura = { path = "../../agentes/cobertura" }
+agente-despachador = { path = "../../agentes/despachador" }
+agente-consenso = { path = "../../agentes/consenso" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "time"] }

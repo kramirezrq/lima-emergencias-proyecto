@@ -1,0 +1,30 @@
+{
+ "nombre": "ultima_uci_dos_ambulancias",
+ "semilla": 7,
+ "tick_s": 5.0,
+ "duracion_s": 60.0,
+ "requiere": ["clinicas"],
+ "clinicas": [
+  {"id": "CLI-03", "libres": {"UCI": 1, "EMERG": 4, "GEN": 10}},
+  {"id": "CLI-05", "libres": {"UCI": 2, "EMERG": 3, "GEN": 8}}
+ ],
+ "unidades": [
+  {"id": "AMB-01", "tipo": "ambulancia", "nodo": 6, "distrito": "Surco", "tipo_ambulancia": "III"},
+  {"id": "AMB-02", "tipo": "ambulancia", "nodo": 6, "distrito": "Surco", "tipo_ambulancia": "III"}
+ ],
+ "entradas": [
+  {"t": 10, "origen": "simulador", "ev": "UnidadAsignada", "unidad": "AMB-01", "incidente": "INC-301", "destino": "CLI-03"},
+  {"t": 10, "origen": "simulador", "ev": "UnidadAsignada", "unidad": "AMB-02", "incidente": "INC-302", "destino": "CLI-03"},
+  {"t": 20, "origen": "simulador", "ev": "ReservaSolicitud", "unidad": "AMB-01", "incidente": "INC-301", "especialidad": "UCI", "riesgo_vital": true},
+  {"t": 20, "origen": "simulador", "ev": "ReservaSolicitud", "unidad": "AMB-02", "incidente": "INC-302", "especialidad": "UCI", "riesgo_vital": true},
+  {"t": 30, "origen": "simulador", "ev": "ReservaSolicitud", "unidad": "AMB-02", "incidente": "INC-302", "especialidad": "UCI", "riesgo_vital": true}
+ ],
+ "esperados": [
+  {"ev": "CamasDisponibles", "antes_de_s": 6, "veces_min": 2},
+  {"ev": "CamaReservada", "incidente": "INC-301", "antes_de_s": 21, "veces_min": 1, "veces_max": 1, "campos": {"clinica": "CLI-03", "cama": "UCI-1"}},
+  {"ev": "Derivacion", "antes_de_s": 21, "veces_min": 1, "veces_max": 1, "campos": {"de": "CLI-03", "a": "CLI-05"}},
+  {"ev": "CamaReservada", "incidente": "INC-302", "antes_de_s": 21, "veces_max": 0},
+  {"ev": "CamaReservada", "incidente": "INC-302", "antes_de_s": 31, "veces_min": 1, "veces_max": 1, "campos": {"clinica": "CLI-05", "cama": "UCI-1"}},
+  {"ev": "CamaReservada", "veces_max": 2}
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "nombre": "destino_inalcanzable",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 300.0,
+ "requiere": [
+  "infraestructura",
+  "ambulancia",
+  "policia",
+  "despachador",
+  "comandante"
+ ],
+ "unidades": [
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 6,
+   "distrito": "Surco",
+   "tipo_ambulancia": "III"
+  },
+  {
+   "id": "PAT-01",
+   "tipo": "policia",
+   "nodo": 9,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 5,
+   "origen": "simulador",
+   "ev": "OrdenCierre",
+   "arista": 8,
+   "motivo": "inundación",
+   "emisor": "MML"
+  },
+  {
+   "t": 5,
+   "origen": "simulador",
+   "ev": "OrdenCierre",
+   "arista": 16,
+   "motivo": "inundación",
+   "emisor": "MML"
+  },
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-601",
+   "tipo": "medico",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  },
+  {
+   "t": 12,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-602",
+   "tipo": "robo",
+   "nodo": 11,
+   "distrito": "La Molina",
+   "gravedad": 3,
+   "nivel_emergencia": 1
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "CalleCerrada",
+   "antes_de_s": 6,
+   "veces_min": 2,
+   "veces_max": 2
+  },
+  {
+   "ev": "UnidadEn",
+   "antes_de_s": 300,
+   "veces_min": 1,
+   "campos": {
+    "unidad": "AMB-01",
+    "nodo": 11,
+    "restante_m": 0.0
+   }
+  },
+  {
+   "ev": "UnidadEn",
+   "veces_max": 0,
+   "campos": {
+    "unidad": "PAT-01",
+    "nodo": 11
+   }
+  }
+ ]
+}

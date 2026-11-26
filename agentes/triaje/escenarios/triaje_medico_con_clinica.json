@@ -1,0 +1,201 @@
+{
+  "nombre": "triaje_medico_con_clinica",
+  "semilla": 20261117,
+  "tick_s": 1,
+  "duracion_s": 12,
+  "requiere": [
+    "triaje"
+  ],
+  "clinicas": [
+    {
+      "id": "CLI-01",
+      "libres": {
+        "UCI": 0,
+        "EMERG": 0,
+        "GEN": 0
+      }
+    }
+  ],
+  "unidades": [],
+  "entradas": [
+    {
+      "ev": "IncidenteReportado",
+      "t": 1,
+      "origen": "admision",
+      "id": "IV",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1,
+      "triaje": "IV"
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 2,
+      "origen": "admision",
+      "id": "II",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1,
+      "triaje": "II"
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 3,
+      "origen": "admision",
+      "id": "I",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1,
+      "triaje": "I"
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 4,
+      "origen": "admision",
+      "id": "III",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1,
+      "triaje": "III"
+    },
+    {
+      "ev": "IncidenteReportado",
+      "t": 5,
+      "origen": "admision",
+      "id": "IV",
+      "tipo": "medico",
+      "nodo": 1,
+      "distrito": "Surco",
+      "gravedad": 3,
+      "nivel_emergencia": 1,
+      "triaje": "I"
+    },
+    {
+      "ev": "UnidadEn",
+      "t": 6,
+      "origen": "ambulancia",
+      "unidad": "AMB-01",
+      "nodo": 1,
+      "restante_m": 0
+    }
+  ],
+  "esperados": [
+    {
+      "ev": "PrioridadIncidente",
+      "veces_min": 10,
+      "veces_max": 10
+    },
+    {
+      "ev": "UnidadAsignada",
+      "veces_max": 0
+    },
+    {
+      "ev": "PlanPropuesto",
+      "veces_max": 0
+    },
+    {
+      "ev": "CamaReservada",
+      "veces_max": 0
+    }
+  ],
+  "salidas_e6": [
+    {
+      "t": 1,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "IV",
+      "prioridad_base": 2,
+      "prioridad": 0.4,
+      "orden": 1
+    },
+    {
+      "t": 2,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "II",
+      "prioridad_base": 4,
+      "prioridad": 0.8,
+      "orden": 1
+    },
+    {
+      "t": 2,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "IV",
+      "prioridad_base": 2,
+      "prioridad": 0.4,
+      "orden": 2
+    },
+    {
+      "t": 3,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "I",
+      "prioridad_base": 5,
+      "prioridad": 1.0,
+      "orden": 1
+    },
+    {
+      "t": 3,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "II",
+      "prioridad_base": 4,
+      "prioridad": 0.8,
+      "orden": 2
+    },
+    {
+      "t": 3,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "IV",
+      "prioridad_base": 2,
+      "prioridad": 0.4,
+      "orden": 3
+    },
+    {
+      "t": 4,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "I",
+      "prioridad_base": 5,
+      "prioridad": 1.0,
+      "orden": 1
+    },
+    {
+      "t": 4,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "II",
+      "prioridad_base": 4,
+      "prioridad": 0.8,
+      "orden": 2
+    },
+    {
+      "t": 4,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "III",
+      "prioridad_base": 3,
+      "prioridad": 0.6,
+      "orden": 3
+    },
+    {
+      "t": 4,
+      "origen": "triaje",
+      "ev": "PrioridadIncidente",
+      "id": "IV",
+      "prioridad_base": 2,
+      "prioridad": 0.4,
+      "orden": 4
+    }
+  ]
+}

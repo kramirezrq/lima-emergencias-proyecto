@@ -1,0 +1,34 @@
+{
+  "nombre": "e1_sin_camas",
+  "semilla": 42,
+  "tick_s": 5.0,
+  "duracion_s": 300.0,
+  "requiere": ["ambulancia"],
+  "clinicas": [
+    { "id": "CLI-LLENA", "libres": {}, "derivar_a": "CLI-03" },
+    { "id": "CLI-03", "libres": { "UCI": 1, "EMERG": 1, "GEN": 1 } }
+  ],
+  "unidades": [
+    { "id": "AMB-01", "tipo": "ambulancia", "nodo": 0, "distrito": "Surco", "tipo_ambulancia": "III" }
+  ],
+  "entradas": [
+    {
+      "t": 0, "origen": "simulador", "ev": "IncidenteReportado", "id": "INC-01",
+      "tipo": "medico", "nodo": 6, "distrito": "Surco", "gravedad": 5, "nivel_emergencia": 1
+    },
+    {
+      "t": 0, "origen": "simulador", "ev": "UnidadAsignada", "unidad": "AMB-01",
+      "incidente": "INC-01", "tipo_ambulancia": "III"
+    }
+  ],
+  "esperados": [
+    {
+      "ev": "Derivacion", "veces_min": 1, "veces_max": 1,
+      "campos": { "de": "CLI-LLENA", "a": "CLI-03" }
+    },
+    {
+      "ev": "CamaReservada", "incidente": "INC-01", "veces_min": 1, "veces_max": 1,
+      "campos": { "clinica": "CLI-03" }
+    }
+  ]
+}

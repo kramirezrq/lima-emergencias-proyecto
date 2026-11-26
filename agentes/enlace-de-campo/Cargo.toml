@@ -1,0 +1,20 @@
+[package]
+name = "agente-enlace-de-campo"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+lima-adaptadores-canales-tokio = { path = "../../adaptadores/canales-tokio" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros"] }
+lima-adaptadores-voz-y-modelo = { path = "../../adaptadores/voz-y-modelo" }
+
+# Las llamadas de red reales son opt-in, nunca una prueba ignorada que parezca verde.
+[features]
+servicio-real = []

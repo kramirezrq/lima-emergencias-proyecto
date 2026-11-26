@@ -1,0 +1,22 @@
+[package]
+name = "agente-policia"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+tracing = "0.1"
+
+[dev-dependencies]
+agente-despachador = { path = "../despachador" }
+# Solo para las pruebas de integración de E3: el otro agente del equipo y el ejecutor del Hito 4.
+agente-infraestructura = { path = "../infraestructura" }
+lima-adaptadores-canales-tokio = { path = "../../adaptadores/canales-tokio" }
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+petgraph.workspace = true
+serde_json.workspace = true
+proptest = "1"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "macros"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }

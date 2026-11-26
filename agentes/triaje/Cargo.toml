@@ -1,0 +1,17 @@
+[package]
+name = "agente-triaje"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+tracing = "0.1"
+
+[dev-dependencies]
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+serde_json.workspace = true
+proptest = "1"
+tracing-subscriber = { version = "0.3", features = ["json"] }
+rand = "0.9"

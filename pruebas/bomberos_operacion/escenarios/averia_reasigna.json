@@ -1,0 +1,15 @@
+{
+  "nombre":"Bomberos reales: avería y reemplazo confirmado",
+  "semilla":42,"tick_s":1.0,"duracion_s":180.0,
+  "requiere":["bomberos","despachador","consenso","comandante"],
+  "unidades":[
+    {"id":"BOM-000","tipo":"bomberos","nodo":0,"distrito":"Surco"},
+    {"id":"BOM-001","tipo":"bomberos","nodo":0,"distrito":"Surco"},
+    {"id":"BOM-002","tipo":"bomberos","nodo":0,"distrito":"Surco"}
+  ],
+  "entradas":[
+    {"t":1.0,"origen":"admision","ev":"IncidenteReportado","id":"INC-1","tipo":"incendio","nodo":2,"distrito":"Surco","gravedad":3,"nivel_emergencia":1,"codigo_incendio":1},
+    {"t":20.0,"origen":"simulador","ev":"UnidadAveriada","unidad":"BOM-000","causa":"falla mecánica sintética"}
+  ],
+  "esperados":[]
+}

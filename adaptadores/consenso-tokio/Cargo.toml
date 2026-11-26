@@ -1,0 +1,15 @@
+[package]
+name = "lima-consenso-tokio"
+version.workspace = true
+edition.workspace = true
+
+# Hito 4 de E7: las réplicas de Raft como tareas de tokio que se hablan por canales mpsc.
+# El agente (`agentes/consenso`) sigue sin conocer tokio; esto es infraestructura.
+
+[dependencies]
+agente-consenso = { path = "../../agentes/consenso" }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+lima-contratos = { path = "../../contratos" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time", "macros", "test-util"] }

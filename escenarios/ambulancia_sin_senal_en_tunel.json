@@ -1,0 +1,96 @@
+{
+ "nombre": "ambulancia_sin_senal_en_tunel",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 150.0,
+ "requiere": [
+  "enlace-de-campo",
+  "ambulancia",
+  "despachador",
+  "comandante"
+ ],
+ "fallas": [
+  {
+   "t": 60,
+   "tipo": "silencio_gps",
+   "unidad": "AMB-01",
+   "hasta_s": 100
+  }
+ ],
+ "unidades": [
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 6,
+   "distrito": "Surco",
+   "tipo_ambulancia": "III"
+  },
+  {
+   "id": "AMB-02",
+   "tipo": "ambulancia",
+   "nodo": 7,
+   "distrito": "San Borja",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "AMB-03",
+   "tipo": "ambulancia",
+   "nodo": 8,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-902",
+   "tipo": "medico",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 5,
+   "nivel_emergencia": 1,
+   "triaje": "I"
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-902",
+   "antes_de_s": 59,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "unidad": "AMB-01"
+   }
+  },
+  {
+   "ev": "UnidadSinSenal",
+   "antes_de_s": 100,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "unidad": "AMB-01"
+   }
+  },
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-902",
+   "antes_de_s": 110,
+   "veces_min": 1,
+   "campos": {
+    "unidad": "AMB-02"
+   }
+  },
+  {
+   "ev": "SenalRecuperada",
+   "antes_de_s": 110,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "unidad": "AMB-01"
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "nombre": "aguila_alertas_en_vivo",
+  "semilla": 42,
+  "tick_s": 1.0,
+  "duracion_s": 240.0,
+  "requiere": [
+    "despachador",
+    "comandante",
+    "ambulancia",
+    "clinicas",
+    "infraestructura",
+    "enlace-de-campo"
+  ],
+  "unidades": [
+    {
+      "id": "AMB-01",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 0,
+      "distrito": "Surco"
+    },
+    {
+      "id": "AMB-02",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 1,
+      "distrito": "Surco"
+    },
+    {
+      "id": "AMB-03",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 2,
+      "distrito": "Surco"
+    }
+  ],
+  "entradas": [
+    {
+      "t": 5,
+      "origen": "escenario",
+      "ev": "IncidenteReportado",
+      "id": "INC-HUMANO",
+      "tipo": "medico",
+      "nodo": 6,
+      "distrito": "Surco",
+      "gravedad": 4,
+      "nivel_emergencia": 1,
+      "triaje": "I",
+      "heridos": 1
+    },
+    {
+      "t": 12,
+      "origen": "escenario",
+      "ev": "OrdenCierre",
+      "arista": 0,
+      "motivo": "obra simulada autorizada",
+      "duracion_s": 40.0,
+      "emisor": "MML"
+    },
+    {
+      "t": 15,
+      "origen": "escenario",
+      "ev": "MensajeRadio",
+      "unidad": "AMB-01",
+      "texto": "DUDOSO: aviso simulado sin modelo conectado; revisar antes de actuar"
+    }
+  ],
+  "esperados": [],
+  "fallas": [
+    {
+      "tipo": "silencio_gps",
+      "t": 8.0,
+      "hasta_s": 70.0,
+      "unidad": "AMB-01"
+    }
+  ]
+}

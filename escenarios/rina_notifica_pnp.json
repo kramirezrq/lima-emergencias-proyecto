@@ -1,0 +1,46 @@
+{
+ "nombre": "rina_notifica_pnp",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "requiere": [
+  "serenazgo"
+ ],
+ "unidades": [
+  {
+   "id": "SER-01",
+   "tipo": "serenazgo",
+   "nodo": 0,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-701",
+   "tipo": "rina",
+   "nodo": 2,
+   "distrito": "Surco",
+   "gravedad": 2,
+   "nivel_emergencia": 1
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "PatrullaAsignada",
+   "incidente": "INC-701",
+   "antes_de_s": 60,
+   "veces_min": 1,
+   "veces_max": 1
+  },
+  {
+   "ev": "NotificarPNP",
+   "incidente": "INC-701",
+   "antes_de_s": 61,
+   "veces_min": 1,
+   "veces_max": 1
+  }
+ ]
+}

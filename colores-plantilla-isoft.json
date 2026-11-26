@@ -1,0 +1,44 @@
+{
+  "nombre": "Plantilla Presentaciones · Ingeniería de Software ESAN",
+  "marca": {
+    "rojo_esan": "#C8102E",
+    "rojo_oscuro": "#B00D27",
+    "rojo_profundo": "#8E0B20",
+    "rojo_claro": "#FF6B7F",
+    "rosa_suave": "#FBE7EA"
+  },
+  "neutros": {
+    "blanco": "#FFFFFF",
+    "negro": "#141414",
+    "gris_carbon": "#1F1F1F",
+    "gris_900": "#333333",
+    "gris_800": "#444444",
+    "gris_700": "#555555",
+    "gris_500": "#888888",
+    "gris_400": "#AAAAAA",
+    "gris_300": "#CCCCCC",
+    "gris_250": "#CFCFCF",
+    "gris_200": "#DDDDDD",
+    "arena": "#D9D3CC",
+    "crema": "#F4F1EE"
+  },
+  "uso": {
+    "fondo_principal": "#FFFFFF",
+    "fondo_alterno": "#F4F1EE",
+    "fondo_oscuro": "#141414",
+    "fondo_acento": "#C8102E",
+    "texto_principal": "#141414",
+    "texto_secundario": "#555555",
+    "texto_sobre_oscuro": "#FFFFFF",
+    "acento_sobre_oscuro": "#FF6B7F",
+    "simbolo_fondo_sobre_rojo": "#B00D27",
+    "simbolo_fondo_sobre_negro": "#1F1F1F",
+    "bordes": "#D9D3CC",
+    "resaltado": "#FBE7EA",
+    "hover_enlaces": "#8E0B20"
+  },
+  "tipografia": {
+    "titulos": "Archivo (500 / 700 / 800)",
+    "codigo_y_etiquetas": "JetBrains Mono (500 / 800)"
+  }
+}

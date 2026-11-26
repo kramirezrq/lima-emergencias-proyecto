@@ -1,0 +1,51 @@
+{
+  "nombre": "aguila_aprobacion_humana",
+  "semilla": 42,
+  "tick_s": 1.0,
+  "duracion_s": 240.0,
+  "requiere": [
+    "despachador",
+    "comandante",
+    "ambulancia",
+    "clinicas"
+  ],
+  "unidades": [
+    {
+      "id": "AMB-01",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 0,
+      "distrito": "Surco"
+    },
+    {
+      "id": "AMB-02",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 1,
+      "distrito": "Surco"
+    },
+    {
+      "id": "AMB-03",
+      "tipo": "ambulancia",
+      "tipo_ambulancia": "III",
+      "nodo": 2,
+      "distrito": "Surco"
+    }
+  ],
+  "entradas": [
+    {
+      "t": 5,
+      "origen": "escenario",
+      "ev": "IncidenteReportado",
+      "id": "INC-HUMANO",
+      "tipo": "medico",
+      "nodo": 6,
+      "distrito": "Surco",
+      "gravedad": 4,
+      "nivel_emergencia": 1,
+      "triaje": "I",
+      "heridos": 1
+    }
+  ],
+  "esperados": []
+}

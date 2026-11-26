@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["contratos", "simulador", "falsos", "agentes/*", "adaptadores/*"]
+# El shell de escritorio exige WebView2 (Windows) o webkit2gtk (Linux): va aparte para que
+# `cargo test --workspace` no obligue a instalar nada. Ver docs/ux/PLAN-aguila-tauri.md §7.
+exclude = ["adaptadores/aguila-tauri"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+petgraph = "0.6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

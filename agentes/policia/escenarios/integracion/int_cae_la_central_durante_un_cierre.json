@@ -1,0 +1,24 @@
+{
+ "nombre": "int_cae_la_central_durante_un_cierre",
+ "semilla": 3,
+ "tick_s": 5.0,
+ "duracion_s": 180.0,
+ "requiere": ["policia", "infraestructura", "consenso"],
+ "fallas": [
+  {"t": 50.0, "tipo": "cae_lider"}
+ ],
+ "unidades": [
+  {"id": "PAT-01", "tipo": "policia", "nodo": 9, "distrito": "Surco"}
+ ],
+ "entradas": [
+  {"t": 10, "origen": "simulador", "ev": "IncidenteReportado", "id": "INC-3301", "tipo": "robo", "nodo": 11, "distrito": "La Molina", "gravedad": 3, "nivel_emergencia": 1},
+  {"t": 15, "origen": "simulador", "ev": "UnidadAsignada", "unidad": "PAT-01", "incidente": "INC-3301"},
+  {"t": 20, "origen": "simulador", "ev": "OrdenCierre", "arista": 8, "motivo": "buzo en Av. Velasco Astete", "duracion_s": 60.0, "emisor": "MML"}
+ ],
+ "esperados": [
+  {"ev": "CalleCerrada", "veces_min": 1, "veces_max": 1, "campos": {"arista": 8}},
+  {"ev": "CalleReabierta", "antes_de_s": 81, "veces_min": 1, "veces_max": 1, "campos": {"arista": 8}},
+  {"ev": "UnidadEn", "antes_de_s": 146, "veces_min": 1, "campos": {"unidad": "PAT-01", "nodo": 11, "restante_m": 0.0}},
+  {"ev": "UnidadAveriada", "veces_max": 0}
+ ]
+}

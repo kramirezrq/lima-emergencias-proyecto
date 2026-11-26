@@ -1,0 +1,12 @@
+[package]
+name = "prueba-ambulancia-clinicas-reales"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+lima-simulador = { path = "../../simulador" }
+agente-ambulancia = { path = "../../agentes/ambulancia" }
+agente-clinicas = { path = "../../agentes/clinicas" }
+agente-despachador = { path = "../../agentes/despachador" }
+serde_json = "1"

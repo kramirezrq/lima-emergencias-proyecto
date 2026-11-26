@@ -1,0 +1,13 @@
+[package]
+name = "lima-simulador"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../contratos" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+lima-falsos = { path = "../falsos" }

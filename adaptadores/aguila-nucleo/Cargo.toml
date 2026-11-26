@@ -1,0 +1,32 @@
+[package]
+name = "lima-aguila-nucleo"
+version.workspace = true
+edition.workspace = true
+
+# Casos de uso de Águila sin Tauri: escenarios, reproductor, métricas, mapa y puerto del Comandante.
+# El shell `adaptadores/aguila-tauri` (fuera del workspace) solo llama a estas funciones.
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+lima-simulador = { path = "../../simulador" }
+lima-falsos = { path = "../../falsos" }
+lima-adaptadores-grafo = { path = "../grafo" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+lima-adaptadores-canales-tokio = { path = "../canales-tokio" }
+agente-despachador = { path = "../../agentes/despachador" }
+agente-ambulancia = { path = "../../agentes/ambulancia" }
+agente-bomberos = { path = "../../agentes/bomberos" }
+agente-clinicas = { path = "../../agentes/clinicas" }
+agente-triaje = { path = "../../agentes/triaje" }
+agente-enlace-de-campo = { path = "../../agentes/enlace-de-campo" }
+agente-comandante = { path = "../../agentes/comandante" }
+agente-infraestructura = { path = "../../agentes/infraestructura" }
+
+agente-policia = { path = "../../agentes/policia" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+

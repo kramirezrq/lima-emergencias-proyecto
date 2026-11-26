@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 85d8140bda31ba37bfa16dda7abd079db640e1edb558b46cc950ccfa482a768a # shrinks to pasos = [Tick], corte = Index(0), entre_orden_y_cierre = false
+cc 7e495af702d5ef749a91a35924c2b5b4f539345ff51e2d1abfc0e70a8f7ea3b2 # shrinks to pasos = [Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml), Orden(0, None, Mml)], corte = Index(1317624576693539402), entre_orden_y_cierre = true
+cc b241eee6399a63ac331af520748f1e1e8d89c2be7070859d4a6b8c20fe817c50 # shrinks to pasos = [Orden(0, Some(1.0), Mml)], corte = Index(9223372036854775808), entre_orden_y_cierre = false

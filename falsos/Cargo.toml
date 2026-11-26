@@ -1,0 +1,8 @@
+[package]
+name = "lima-falsos"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../contratos" }
+serde_json.workspace = true

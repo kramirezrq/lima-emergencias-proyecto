@@ -1,0 +1,46 @@
+== Traza de cierre_aisla_destino_y_patrulla_espera (tracing) ==
+ INFO agente_infraestructura: recibe OrdenCierre t=5.0 arista=8 emisor=Mml duracion_s=Some(100.0)
+ INFO agente_infraestructura: calle marcada como cerrada: publica CalleCerrada t=5.0 arista=8 motivo="inundación" vence_s=Some(105.0)
+ INFO agente_infraestructura: recibe OrdenCierre t=5.0 arista=16 emisor=Mml duracion_s=None
+ INFO agente_infraestructura: calle marcada como cerrada: publica CalleCerrada t=5.0 arista=16 motivo="inundación" vence_s=None
+ INFO agente_policia::novedades: recibe CalleCerrada: revisa las rutas t=5.0 arista=8
+ INFO agente_policia::novedades: recibe CalleCerrada: revisa las rutas t=5.0 arista=16
+ INFO agente_policia: recibe IncidenteReportado t=10.0 incidente=INC-302 tipo=Robo nodo=11 pide_patrulla=true
+ INFO agente_policia::patrulla: recibe UnidadAsignada t=15.0 unidad=PAT-01 incidente=INC-302 destino=11
+ WARN agente_policia::patrulla: destino inalcanzable: espera una reapertura t=15.0 unidad=PAT-01 de=9 a=11
+ INFO agente_infraestructura: vence el cierre: publica CalleReabierta t=105.0 arista=8
+ INFO agente_policia::novedades: recibe CalleReabierta: revisa las rutas t=105.0 arista=8
+ INFO agente_policia::patrulla: ruta calculada con A* t=105.0 unidad=PAT-01 nodos=[9, 10, 11] aristas=[7, 8] costo_s=68.4 expandidos=2
+ INFO agente_policia::patrulla: patrulla llegó al incidente unidad=PAT-01 nodo=11 t=175.0
+
+== Eventos de cierre_aisla_destino_y_patrulla_espera (registro del simulador) ==
+   0.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+   5.0 s  simulador       {"ev":"OrdenCierre","arista":8,"motivo":"inundación","duracion_s":100.0,"emisor":"MML"}
+   5.0 s  simulador       {"ev":"OrdenCierre","arista":16,"motivo":"inundación","duracion_s":null,"emisor":"MML"}
+   5.0 s  infraestructura {"ev":"CalleCerrada","arista":8,"motivo":"inundación","emisor":"MML","latencia_s":45.0,"confiabilidad":0.9}
+   5.0 s  infraestructura {"ev":"CalleCerrada","arista":16,"motivo":"inundación","emisor":"MML","latencia_s":45.0,"confiabilidad":0.9}
+   5.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  10.0 s  simulador       {"ev":"IncidenteReportado","id":"INC-302","tipo":"robo","nodo":11,"distrito":"La Molina","gravedad":3,"nivel_emergencia":1,"codigo_incendio":null,"triaje":null,"heridos":0,"demanda":{}}
+  10.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  15.0 s  simulador       {"ev":"UnidadAsignada","unidad":"PAT-01","incidente":"INC-302","plan_id":null,"destino":null,"tipo_ambulancia":null}
+  15.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":0.0}
+  20.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":760.0}
+ 105.0 s  infraestructura {"ev":"CalleReabierta","arista":8}
+ 105.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":760.0}
+ 110.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":704.4444444444443}
+ 115.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":648.8888888888889}
+ 120.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":593.3333333333333}
+ 125.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":537.7777777777777}
+ 130.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":482.2222222222221}
+ 135.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":9,"restante_m":426.6666666666666}
+ 140.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":371.111111111111}
+ 145.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":315.55555555555543}
+ 150.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":259.99999999999983}
+ 155.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":204.44444444444426}
+ 160.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":148.8888888888887}
+ 165.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":93.33333333333312}
+ 170.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":10,"restante_m":37.777777777777544}
+ 175.0 s  policia         {"ev":"UnidadEn","unidad":"PAT-01","nodo":11,"restante_m":0.0}
+
+OK: se cumplen los 8 esperados
+Auditoría de cierres: Ok(())

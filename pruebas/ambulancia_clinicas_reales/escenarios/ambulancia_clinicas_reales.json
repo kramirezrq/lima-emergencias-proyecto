@@ -1,0 +1,80 @@
+{
+  "nombre": "ambulancia_clinicas_reales",
+  "semilla": 42,
+  "tick_s": 1.0,
+  "duracion_s": 300.0,
+  "requiere": [
+    "ambulancia",
+    "clinicas",
+    "despachador"
+  ],
+  "clinicas": [
+    {
+      "id": "CLI-03",
+      "libres": {
+        "UCI": 0,
+        "EMERG": 0,
+        "GEN": 0
+      }
+    },
+    {
+      "id": "CLI-05",
+      "libres": {
+        "UCI": 1,
+        "EMERG": 0,
+        "GEN": 0
+      }
+    }
+  ],
+  "unidades": [
+    {
+      "id": "AMB-01",
+      "tipo": "ambulancia",
+      "nodo": 0,
+      "distrito": "Surco",
+      "tipo_ambulancia": "III"
+    },
+    {
+      "id": "AMB-RESERVA",
+      "tipo": "ambulancia",
+      "nodo": 0,
+      "distrito": "Surco",
+      "tipo_ambulancia": "III"
+    }
+  ],
+  "entradas": [
+    {
+      "ev": "IncidenteReportado",
+      "t": 1.0,
+      "origen": "llamada-simulada",
+      "id": "INC-REAL-1",
+      "tipo": "medico",
+      "nodo": 8,
+      "distrito": "Surco",
+      "gravedad": 5,
+      "nivel_emergencia": 1,
+      "triaje": "I",
+      "heridos": 1
+    }
+  ],
+  "esperados": [
+    {
+      "ev": "CamaReservada",
+      "incidente": "INC-REAL-1",
+      "veces_min": 1,
+      "veces_max": 1,
+      "campos": {
+        "clinica": "CLI-05"
+      }
+    },
+    {
+      "ev": "Derivacion",
+      "veces_min": 1,
+      "veces_max": 1,
+      "campos": {
+        "de": "CLI-03",
+        "a": "CLI-05"
+      }
+    }
+  ]
+}

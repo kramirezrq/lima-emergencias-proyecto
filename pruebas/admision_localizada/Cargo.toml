@@ -1,0 +1,11 @@
+[package]
+name = "prueba-admision-localizada"
+version = "0.1.0"
+edition = "2021"
+[workspace]
+[dependencies]
+agente-admision = { path = "../../agentes/admision" }
+agente-despachador = { path = "../../agentes/despachador" }
+lima-contratos = { path = "../../contratos" }
+lima-simulador = { path = "../../simulador" }
+serde_json = "1"

@@ -1,0 +1,80 @@
+{
+ "nombre": "cruce_de_distrito_por_urgencia",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "requiere": [
+  "consenso"
+ ],
+ "unidades": [
+  {
+   "id": "SER-02",
+   "tipo": "serenazgo",
+   "nodo": 5,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-801",
+   "tipo": "robo",
+   "nodo": 7,
+   "distrito": "San Borja",
+   "gravedad": 4,
+   "nivel_emergencia": 1
+  },
+  {
+   "t": 50,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-802",
+   "tipo": "rina",
+   "nodo": 7,
+   "distrito": "San Borja",
+   "gravedad": 2,
+   "nivel_emergencia": 1
+  },
+  {
+   "t": 20,
+   "origen": "simulador",
+   "ev": "SolicitudCruce",
+   "unidad": "SER-02",
+   "de": "Surco",
+   "a": "San Borja",
+   "incidente": "INC-801",
+   "urgencia": true
+  },
+  {
+   "t": 60,
+   "origen": "simulador",
+   "ev": "SolicitudCruce",
+   "unidad": "SER-02",
+   "de": "Surco",
+   "a": "San Borja",
+   "incidente": "INC-802",
+   "urgencia": false
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "CruceAcordado",
+   "incidente": "INC-801",
+   "antes_de_s": 25,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "unidad": "SER-02",
+    "de": "Surco",
+    "a": "San Borja"
+   }
+  },
+  {
+   "ev": "CruceAcordado",
+   "incidente": "INC-802",
+   "veces_max": 0
+  }
+ ]
+}

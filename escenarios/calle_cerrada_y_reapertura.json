@@ -1,0 +1,69 @@
+{
+ "nombre": "calle_cerrada_y_reapertura",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 180.0,
+ "requiere": [
+  "policia",
+  "infraestructura",
+  "despachador",
+  "comandante"
+ ],
+ "unidades": [
+  {
+   "id": "PAT-01",
+   "tipo": "policia",
+   "nodo": 9,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-501",
+   "tipo": "robo",
+   "nodo": 11,
+   "distrito": "La Molina",
+   "gravedad": 3,
+   "nivel_emergencia": 1
+  },
+  {
+   "t": 30,
+   "origen": "simulador",
+   "ev": "OrdenCierre",
+   "arista": 7,
+   "motivo": "buzo en Av. Primavera",
+   "duracion_s": 60.0,
+   "emisor": "MML"
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "CalleCerrada",
+   "antes_de_s": 31,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "arista": 7,
+    "emisor": "MML"
+   }
+  },
+  {
+   "ev": "CalleReabierta",
+   "antes_de_s": 95,
+   "veces_min": 1,
+   "veces_max": 1,
+   "campos": {
+    "arista": 7
+   }
+  },
+  {
+   "ev": "UnidadAsignada",
+   "incidente": "INC-501",
+   "veces_min": 1,
+   "veces_max": 1
+  }
+ ]
+}

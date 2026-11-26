@@ -1,0 +1,121 @@
+{
+ "nombre": "incendio_con_heridos",
+ "semilla": 42,
+ "tick_s": 5.0,
+ "duracion_s": 120.0,
+ "clinicas": [
+  {
+   "id": "CLI-03",
+   "libres": {
+    "UCI": 1,
+    "EMERG": 4,
+    "GEN": 10
+   },
+   "derivar_a": "CLI-05"
+  }
+ ],
+ "unidades": [
+  {
+   "id": "BOM-01",
+   "tipo": "bomberos",
+   "nodo": 1,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-02",
+   "tipo": "bomberos",
+   "nodo": 2,
+   "distrito": "Surco"
+  },
+  {
+   "id": "BOM-03",
+   "tipo": "bomberos",
+   "nodo": 5,
+   "distrito": "Surco"
+  },
+  {
+   "id": "AMB-01",
+   "tipo": "ambulancia",
+   "nodo": 4,
+   "distrito": "Surco",
+   "tipo_ambulancia": "III"
+  },
+  {
+   "id": "AMB-02",
+   "tipo": "ambulancia",
+   "nodo": 6,
+   "distrito": "Surco",
+   "tipo_ambulancia": "II"
+  },
+  {
+   "id": "PAT-01",
+   "tipo": "policia",
+   "nodo": 9,
+   "distrito": "Surco"
+  },
+  {
+   "id": "SER-01",
+   "tipo": "serenazgo",
+   "nodo": 0,
+   "distrito": "Surco"
+  }
+ ],
+ "entradas": [
+  {
+   "t": 10.0,
+   "origen": "simulador",
+   "ev": "IncidenteReportado",
+   "id": "INC-001",
+   "tipo": "incendio",
+   "nodo": 6,
+   "distrito": "Surco",
+   "gravedad": 4,
+   "nivel_emergencia": 1,
+   "codigo_incendio": 2,
+   "heridos": 2
+  },
+  {
+   "t": 40.0,
+   "origen": "simulador",
+   "ev": "ReservaSolicitud",
+   "unidad": "AMB-01",
+   "incidente": "INC-001",
+   "especialidad": "UCI",
+   "riesgo_vital": true
+  },
+  {
+   "t": 45.0,
+   "origen": "simulador",
+   "ev": "ReservaSolicitud",
+   "unidad": "AMB-02",
+   "incidente": "INC-001",
+   "especialidad": "UCI",
+   "riesgo_vital": true
+  }
+ ],
+ "esperados": [
+  {
+   "ev": "PrioridadIncidente",
+   "incidente": "INC-001",
+   "antes_de_s": 11.0
+  },
+  {
+   "ev": "CamasDisponibles",
+   "antes_de_s": 6.0
+  },
+  {
+   "ev": "CamaReservada",
+   "incidente": "INC-001",
+   "antes_de_s": 41.0
+  },
+  {
+   "ev": "Derivacion",
+   "antes_de_s": 46.0
+  },
+  {
+   "ev": "CamaReservada",
+   "veces_min": 1,
+   "veces_max": 1
+  }
+ ]
+}

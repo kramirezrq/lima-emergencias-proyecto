@@ -1,0 +1,14 @@
+[package]
+name = "agente-despachador"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lima-contratos = { path = "../../contratos" }
+thiserror.workspace = true
+
+[dev-dependencies]
+petgraph.workspace = true
+lima-falsos = { path = "../../falsos" }
+lima-simulador = { path = "../../simulador" }
+serde_json.workspace = true

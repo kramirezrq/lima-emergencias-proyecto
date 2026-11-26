@@ -1,0 +1,43 @@
+
+{
+  "nombre": "caen_tres_de_cinco_replicas",
+  "semilla": 42,
+  "tick_s": 5.0,
+  "duracion_s": 120.0,
+  "requiere": [
+    "despachador",
+    "consenso"
+  ],
+  "fallas": [
+    {
+      "t": 30.0,
+      "tipo": "cae_lider"
+    },
+    {
+      "t": 60.0,
+      "tipo": "cae_lider"
+    },
+    {
+      "t": 90.0,
+      "tipo": "cae_lider"
+    }
+  ],
+  "unidades": [
+    {
+      "id": "AMB-01",
+      "tipo": "ambulancia",
+      "nodo": 6,
+      "distrito": "Surco",
+      "tipo_ambulancia": "II"
+    },
+    {
+      "id": "AMB-02",
+      "tipo": "ambulancia",
+      "nodo": 7,
+      "distrito": "Surco",
+      "tipo_ambulancia": "II"
+    }
+  ],
+  "entradas": [],
+  "esperados": []
+}

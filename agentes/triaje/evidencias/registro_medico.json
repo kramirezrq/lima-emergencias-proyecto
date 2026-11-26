@@ -1,0 +1,186 @@
+[
+  {
+    "t": 0.0,
+    "origen": "clinica-falsa-CLI-01",
+    "ev": "CamasDisponibles",
+    "clinica": "CLI-01",
+    "libres": {
+      "UCI": 0,
+      "EMERG": 0,
+      "GEN": 0
+    }
+  },
+  {
+    "t": 1.0,
+    "origen": "admision",
+    "ev": "IncidenteReportado",
+    "id": "IV",
+    "tipo": "medico",
+    "nodo": 1,
+    "distrito": "Surco",
+    "gravedad": 3,
+    "nivel_emergencia": 1,
+    "codigo_incendio": null,
+    "triaje": "IV",
+    "heridos": 0,
+    "demanda": {}
+  },
+  {
+    "t": 1.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "IV",
+    "prioridad_base": 2,
+    "prioridad": 0.4,
+    "orden": 1
+  },
+  {
+    "t": 2.0,
+    "origen": "admision",
+    "ev": "IncidenteReportado",
+    "id": "II",
+    "tipo": "medico",
+    "nodo": 1,
+    "distrito": "Surco",
+    "gravedad": 3,
+    "nivel_emergencia": 1,
+    "codigo_incendio": null,
+    "triaje": "II",
+    "heridos": 0,
+    "demanda": {}
+  },
+  {
+    "t": 2.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "II",
+    "prioridad_base": 4,
+    "prioridad": 0.8,
+    "orden": 1
+  },
+  {
+    "t": 2.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "IV",
+    "prioridad_base": 2,
+    "prioridad": 0.4,
+    "orden": 2
+  },
+  {
+    "t": 3.0,
+    "origen": "admision",
+    "ev": "IncidenteReportado",
+    "id": "I",
+    "tipo": "medico",
+    "nodo": 1,
+    "distrito": "Surco",
+    "gravedad": 3,
+    "nivel_emergencia": 1,
+    "codigo_incendio": null,
+    "triaje": "I",
+    "heridos": 0,
+    "demanda": {}
+  },
+  {
+    "t": 3.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "I",
+    "prioridad_base": 5,
+    "prioridad": 1.0,
+    "orden": 1
+  },
+  {
+    "t": 3.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "II",
+    "prioridad_base": 4,
+    "prioridad": 0.8,
+    "orden": 2
+  },
+  {
+    "t": 3.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "IV",
+    "prioridad_base": 2,
+    "prioridad": 0.4,
+    "orden": 3
+  },
+  {
+    "t": 4.0,
+    "origen": "admision",
+    "ev": "IncidenteReportado",
+    "id": "III",
+    "tipo": "medico",
+    "nodo": 1,
+    "distrito": "Surco",
+    "gravedad": 3,
+    "nivel_emergencia": 1,
+    "codigo_incendio": null,
+    "triaje": "III",
+    "heridos": 0,
+    "demanda": {}
+  },
+  {
+    "t": 4.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "I",
+    "prioridad_base": 5,
+    "prioridad": 1.0,
+    "orden": 1
+  },
+  {
+    "t": 4.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "II",
+    "prioridad_base": 4,
+    "prioridad": 0.8,
+    "orden": 2
+  },
+  {
+    "t": 4.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "III",
+    "prioridad_base": 3,
+    "prioridad": 0.6,
+    "orden": 3
+  },
+  {
+    "t": 4.0,
+    "origen": "triaje",
+    "ev": "PrioridadIncidente",
+    "id": "IV",
+    "prioridad_base": 2,
+    "prioridad": 0.4,
+    "orden": 4
+  },
+  {
+    "t": 5.0,
+    "origen": "admision",
+    "ev": "IncidenteReportado",
+    "id": "IV",
+    "tipo": "medico",
+    "nodo": 1,
+    "distrito": "Surco",
+    "gravedad": 3,
+    "nivel_emergencia": 1,
+    "codigo_incendio": null,
+    "triaje": "I",
+    "heridos": 0,
+    "demanda": {}
+  },
+  {
+    "t": 6.0,
+    "origen": "ambulancia",
+    "ev": "UnidadEn",
+    "unidad": "AMB-01",
+    "nodo": 1,
+    "restante_m": 0.0
+  }
+]
